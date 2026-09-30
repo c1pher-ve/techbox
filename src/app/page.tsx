@@ -62,8 +62,8 @@ export default async function HomePage() {
       {/* 2. BLINKIT-STYLE QUICK COMMERCE VERTICAL HUBS */}
       <BlinkitCategoryHub />
 
-      {/* 2. Fix 3: FLOATING 4-CARD QUAD GRID OVERLAPPING HERO (16px radius, 0 8px 30px shadow, #F5F7FA grey background) */}
-      <div className="-mt-10 sm:-mt-16 md:-mt-20 lg:-mt-24 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 w-full">
+      {/* 3. FEATURED CATEGORY QUAD GRID */}
+      <div className="my-8 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* Quad Card 1: Development Boards */}
           <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
