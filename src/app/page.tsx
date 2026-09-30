@@ -24,32 +24,32 @@ export default async function HomePage() {
   const featuredProducts = await getProducts({ limit: 8 });
   const featuredKits = (await getProjectKits()).slice(0, 4);
 
-  // Amazon Quad Grid Categories Data
+  // Amazon Quad Grid Categories Data with Pricing & Stock
   const quadDevBoards = [
-    { name: "Arduino Uno R3", img: "/products/arduino-uno.jpg", href: "/shop?search=Arduino" },
-    { name: "ESP32 Wi-Fi + BLE", img: "/products/esp32-devkit.jpg", href: "/shop?search=ESP32" },
-    { name: "Raspberry Pi Pico W", img: "/products/rpi-pico-w.jpg", href: "/shop?search=Pico" },
-    { name: "L298N Motor Driver", img: "/products/l298n-driver.jpg", href: "/shop?search=L298N" },
+    { name: "Arduino Uno R3", price: "₹499", stock: "In Stock", img: "/products/arduino-uno.jpg", href: "/shop?search=Arduino" },
+    { name: "ESP32 Wi-Fi + BLE", price: "₹299", stock: "In Stock", img: "/products/esp32-devkit.jpg", href: "/shop?search=ESP32" },
+    { name: "Raspberry Pi Pico W", price: "₹599", stock: "In Stock", img: "/products/rpi-pico-w.jpg", href: "/shop?search=Pico" },
+    { name: "L298N Motor Driver", price: "₹149", stock: "In Stock", img: "/products/l298n-driver.jpg", href: "/shop?search=L298N" },
   ];
 
   const quadSensors = [
-    { name: "Ultrasonic HC-SR04", img: "/products/hc-sr04.jpg", href: "/shop?search=HC-SR04" },
-    { name: "SG90 Micro Servo", img: "/products/sg90-servo.jpg", href: "/shop?search=Servo" },
-    { name: "0.96\" I2C OLED Display", img: "/products/oled-display.jpg", href: "/shop?search=OLED" },
-    { name: "5V Single Relay Module", img: "/products/relay-module.jpg", href: "/shop?search=Relay" },
+    { name: "Ultrasonic HC-SR04", price: "₹89", stock: "In Stock", img: "/products/hc-sr04.jpg", href: "/shop?search=HC-SR04" },
+    { name: "SG90 Micro Servo", price: "₹99", stock: "In Stock", img: "/products/sg90-servo.jpg", href: "/shop?search=Servo" },
+    { name: "0.96\" I2C OLED Display", price: "₹249", stock: "In Stock", img: "/products/oled-display.jpg", href: "/shop?search=OLED" },
+    { name: "5V Single Relay Module", price: "₹49", stock: "In Stock", img: "/products/relay-module.jpg", href: "/shop?search=Relay" },
   ];
 
   const quadProjectKits = [
-    { name: "IoT Smart Agriculture", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Obstacle Avoidance Robot", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Smart Home Automation", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Health Monitoring Band", img: "/banners/banner-kits.jpg", href: "/projects" },
+    { name: "IoT Smart Agriculture", price: "₹1,499", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
+    { name: "Obstacle Avoidance Robot", price: "₹1,299", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
+    { name: "Smart Home Automation", price: "₹1,899", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
+    { name: "Health Monitoring Band", price: "₹1,699", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
   ];
 
   const quadServices = [
+    { name: "Laptop Repair & Repaste", icon: Wrench, href: "/services/laptop-servicing", desc: "Same Day Turnaround" },
     { name: "Custom PCB Prototyping", icon: Layers, href: "/services/pcb", desc: "1-4 Layer FR-4" },
     { name: "3D Sensor Enclosures", icon: Printer, href: "/services/3d-printing", desc: "Tough PLA/PETG" },
-    { name: "Working Prototype Lab", icon: Wrench, href: "/services/prototypes", desc: "Assembly & Flash" },
     { name: "Project Documentation", icon: FileText, href: "/services/documents", desc: "IEEE & Viva Decks" },
   ];
 
@@ -58,19 +58,20 @@ export default async function HomePage() {
       {/* 1. HERO BANNER SLIDESHOW WITH BOTTOM FADE */}
       <HeroBannerSlider />
 
-      {/* 2. AMAZON-STYLE 4-CARD QUAD GRID OVERLAPPING HERO */}
-      <div className="mt-3 sm:-mt-24 md:-mt-36 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      {/* 2. Fix 3: FLOATING 4-CARD QUAD GRID OVERLAPPING HERO (16px radius, 0 8px 30px shadow, #F5F7FA grey background) */}
+      <div className="-mt-10 sm:-mt-16 md:-mt-20 lg:-mt-24 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* Quad Card 1: Development Boards */}
-          <div className="bg-white p-5 rounded-sm shadow-xs border border-slate-200/80 flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 leading-tight mb-3">
+              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
                 Microcontrollers & Dev Boards
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 {quadDevBoards.map((item) => (
                   <Link key={item.name} href={item.href} className="group block text-center">
-                    <div className="relative aspect-square w-full bg-slate-50 border border-slate-100 rounded-sm overflow-hidden mb-1.5 group-hover:opacity-90">
+                    {/* Fix 3: #F5F7FA Light Grey Background for Product Photos */}
+                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
                       <Image
                         src={item.img}
                         alt={item.name}
@@ -79,8 +80,12 @@ export default async function HomePage() {
                         className="object-contain p-2 group-hover:scale-105 transition-transform"
                       />
                     </div>
-                    <span className="text-[11px] text-slate-700 font-medium line-clamp-1 group-hover:text-[#ff6a00] transition-colors">
+                    {/* Fix 6: 13px Semibold Product Title + Price/Stock Badge */}
+                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
                       {item.name}
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
                     </span>
                   </Link>
                 ))}
@@ -90,20 +95,20 @@ export default async function HomePage() {
               href="/shop?category=development-boards"
               className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
             >
-              See all development boards
+              See all development boards →
             </Link>
           </div>
 
           {/* Quad Card 2: Sensors & Modules */}
-          <div className="bg-white p-5 rounded-sm shadow-xs border border-slate-200/80 flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 leading-tight mb-3">
+              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
                 Essential Sensors & Modules
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 {quadSensors.map((item) => (
                   <Link key={item.name} href={item.href} className="group block text-center">
-                    <div className="relative aspect-square w-full bg-slate-50 border border-slate-100 rounded-sm overflow-hidden mb-1.5 group-hover:opacity-90">
+                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
                       <Image
                         src={item.img}
                         alt={item.name}
@@ -112,8 +117,11 @@ export default async function HomePage() {
                         className="object-contain p-2 group-hover:scale-105 transition-transform"
                       />
                     </div>
-                    <span className="text-[11px] text-slate-700 font-medium line-clamp-1 group-hover:text-[#ff6a00] transition-colors">
+                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
                       {item.name}
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
                     </span>
                   </Link>
                 ))}
@@ -123,20 +131,20 @@ export default async function HomePage() {
               href="/shop?category=sensors-modules"
               className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
             >
-              Explore all sensors
+              Explore all sensors →
             </Link>
           </div>
 
           {/* Quad Card 3: Ready Project Kits */}
-          <div className="bg-white p-5 rounded-sm shadow-xs border border-slate-200/80 flex flex-col justify-between">
+          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 leading-tight mb-3">
+              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
                 Ready Capstone Project Kits
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 {quadProjectKits.map((item) => (
                   <Link key={item.name} href={item.href} className="group block text-center">
-                    <div className="relative aspect-square w-full bg-slate-50 border border-slate-100 rounded-sm overflow-hidden mb-1.5 group-hover:opacity-90">
+                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
                       <Image
                         src={item.img}
                         alt={item.name}
@@ -145,8 +153,11 @@ export default async function HomePage() {
                         className="object-contain p-2 group-hover:scale-105 transition-transform"
                       />
                     </div>
-                    <span className="text-[11px] text-slate-700 font-medium line-clamp-1 group-hover:text-[#ff6a00] transition-colors">
+                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
                       {item.name}
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
+                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
                     </span>
                   </Link>
                 ))}
@@ -156,14 +167,14 @@ export default async function HomePage() {
               href="/projects"
               className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
             >
-              Browse all project kits
+              Browse all project kits →
             </Link>
           </div>
 
-          {/* Quad Card 4: Engineering Services */}
-          <div className="bg-white p-5 rounded-sm shadow-xs border border-slate-200/80 flex flex-col justify-between">
+          {/* Quad Card 4: Engineering & Repair Services */}
+          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 leading-tight mb-3">
+              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
                 Campus Engineering Services
               </h2>
               <div className="grid grid-cols-2 gap-3">
@@ -171,11 +182,11 @@ export default async function HomePage() {
                   const Icon = item.icon;
                   return (
                     <Link key={item.name} href={item.href} className="group block text-center">
-                      <div className="aspect-square w-full bg-slate-50 border border-slate-100 rounded-sm flex flex-col items-center justify-center p-2 mb-1.5 group-hover:bg-orange-50/50 group-hover:border-orange-200 transition-colors">
+                      <div className="aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl flex flex-col items-center justify-center p-2 mb-1.5 group-hover:bg-orange-50/50 group-hover:border-orange-200 transition-colors">
                         <Icon className="w-7 h-7 text-[#ff6a00] mb-1.5 group-hover:scale-110 transition-transform" />
-                        <span className="text-[10px] text-slate-500 font-medium">{item.desc}</span>
+                        <span className="text-[10px] text-slate-500 font-medium leading-tight">{item.desc}</span>
                       </div>
-                      <span className="text-[11px] text-slate-700 font-medium line-clamp-1 group-hover:text-[#ff6a00] transition-colors">
+                      <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
                         {item.name}
                       </span>
                     </Link>
@@ -187,7 +198,7 @@ export default async function HomePage() {
               href="/services/pcb"
               className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
             >
-              View fabrication hub
+              View fabrication hub →
             </Link>
           </div>
         </div>

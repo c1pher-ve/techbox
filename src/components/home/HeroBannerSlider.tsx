@@ -62,7 +62,7 @@ export function HeroBannerSlider() {
   return (
     <div className="w-full bg-slate-100 relative select-none overflow-hidden border-b border-slate-200">
       <div
-        className="relative w-full aspect-[16/9] sm:aspect-[21/9] md:aspect-[25/9] lg:aspect-[28/9] max-h-[460px] overflow-hidden flex items-center group"
+        className="relative w-full min-h-[420px] sm:min-h-[460px] lg:min-h-[500px] overflow-hidden flex items-center group"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={(e) => {
@@ -74,16 +74,15 @@ export function HeroBannerSlider() {
           if (diff < -50) prevSlide();
         }}
       >
-        {/* Full-width Clickable Slide Banners (Flipkart / Amazon Standard Edge-to-Edge) */}
+        {/* Full-width Clickable Slide Banners with Left Text Overlay & White Gradient */}
         {SLIDES.map((slide, idx) => (
-          <Link
+          <div
             key={slide.id}
-            href={slide.href}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
               idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
             }`}
-            title={slide.title}
           >
+            {/* Background Image */}
             <Image
               src={slide.image}
               alt={slide.title}
@@ -92,7 +91,54 @@ export function HeroBannerSlider() {
               sizes="100vw"
               className="object-cover object-center w-full h-full"
             />
-          </Link>
+
+            {/* Fix 7: White Gradient Overlay on Left Side for High Contrast & Text Legibility */}
+            <div className="absolute inset-y-0 left-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
+
+            {/* Hero Text Content Container */}
+            <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-12 flex flex-col justify-center items-start space-y-3 sm:space-y-4">
+              {/* Fix 2: Modern Black Ribbon Pill Badge (Replaces old pixelated seal) */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white font-bold text-xs sm:text-sm shadow-md">
+                <span>🔥 Up to 45% OFF</span>
+              </div>
+
+              {/* Fix 1: Single Clean Bold Heading (56px bold) */}
+              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-black text-slate-900 tracking-tight leading-none">
+                INNOVATE. BUILD. CREATE.
+              </h1>
+
+              {/* Fix 1: Single 18px Grey Subheading */}
+              <p className="text-sm sm:text-base lg:text-[18px] text-slate-600 font-medium max-w-xl leading-relaxed">
+                High-Quality Components, Microcontrollers & Rapid Campus Delivery.
+              </p>
+
+              {/* Fix 1: Single Solid Orange Shop Now Button */}
+              <div className="pt-2">
+                <Link
+                  href={slide.href}
+                  className="px-6 py-3.5 bg-[#ff6a00] hover:bg-[#ea580c] text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-[#ff6a00]/25 inline-flex items-center gap-2 transition-all hover:scale-103 active:scale-95 cursor-pointer"
+                >
+                  <span>Shop Now</span>
+                  <span className="text-lg">→</span>
+                </Link>
+              </div>
+
+              {/* Fix 7: 3 Small Trust Badges under Hero Text */}
+              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 font-semibold">
+                <span className="flex items-center gap-1 text-slate-700">
+                  <span className="text-emerald-600 font-bold">✓</span> Free shipping over ₹499
+                </span>
+                <span className="hidden sm:inline text-slate-300">•</span>
+                <span className="flex items-center gap-1 text-slate-700">
+                  <span className="text-emerald-600 font-bold">✓</span> Same day campus dispatch
+                </span>
+                <span className="hidden sm:inline text-slate-300">•</span>
+                <span className="flex items-center gap-1 text-slate-700">
+                  <span className="text-emerald-600 font-bold">✓</span> 100% Genuine Components
+                </span>
+              </div>
+            </div>
+          </div>
         ))}
 
         {/* Left Arrow Button (Flipkart Style Circular Glass Button) */}

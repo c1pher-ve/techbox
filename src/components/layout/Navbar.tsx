@@ -104,14 +104,13 @@ export function Navbar() {
   ];
 
   const categoryLinks = [
-    { name: "All Components", href: "/shop" },
+    { name: "All Components", href: "/shop", isPrimary: true },
     { name: "Dev Boards & MCUs", href: "/shop?category=development-boards" },
     { name: "Sensors & Modules", href: "/shop?category=sensors-modules" },
     { name: "Motors & Drivers", href: "/shop?category=motors-drivers" },
     { name: "Wireless & IoT", href: "/shop?category=esp32-iot" },
     { name: "Project Kits", href: "/projects" },
     { name: "PCB Fabrication", href: "/services/pcb" },
-    { name: "Viva & Reports", href: "/services/documents" },
   ];
 
   const isServicesActive = pathname.startsWith("/services");
@@ -247,25 +246,22 @@ export function Navbar() {
               />
             </Link>
 
-            {/* Central Prominent Search Bar (Robu.in Style) */}
+            {/* Fix 4: Clean 44px Rounded-Full Search Bar with 🔍 Icon Left (Robu / Amazon Style) */}
             <div className="flex-1 max-w-2xl hidden md:block">
               <div
                 onClick={() => setIsSearchOpen(true)}
-                className="w-full flex items-center justify-between h-11 px-4 bg-slate-50 hover:bg-slate-100 border border-slate-300 hover:border-[#ff6a00] rounded-xl text-slate-500 text-xs transition-all shadow-inner cursor-pointer"
+                className="w-full flex items-center justify-between h-11 px-4 bg-[#F5F7FA] hover:bg-slate-100 border border-slate-200 hover:border-[#ff6a00] rounded-full text-slate-500 text-xs transition-all cursor-pointer shadow-2xs"
               >
                 <div className="flex items-center gap-3 overflow-hidden">
-                  <Search className="w-4 h-4 text-[#ff6a00] shrink-0" />
+                  <Search className="w-4 h-4 text-slate-400 shrink-0 ml-0.5" />
                   <span className="truncate text-slate-500 text-xs font-normal">
-                    Search 2,000+ electronic components, Arduino, ESP32, sensors, kits, BOM...
+                    Search 2,000+ electronic components, Arduino, ESP32, sensors, kits...
                   </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <kbd className="hidden lg:inline-flex items-center px-2 py-0.5 text-[10px] text-slate-500 bg-white border border-slate-200 rounded font-mono font-semibold shadow-xs">
+                  <kbd className="hidden lg:inline-flex items-center px-2 py-0.5 text-[10px] text-slate-400 bg-white border border-slate-200 rounded font-mono font-semibold">
                     ⌘K
                   </kbd>
-                  <span className="px-3 py-1.5 rounded-lg bg-[#ff6a00] text-white font-bold text-xs shadow-xs hover:bg-[#ea580c] transition-colors">
-                    Search
-                  </span>
                 </div>
               </div>
             </div>
@@ -363,14 +359,17 @@ export function Navbar() {
             <div className="flex items-center gap-1.5 py-2 text-xs font-semibold text-slate-700 overflow-x-auto no-scrollbar scroll-smooth">
               {categoryLinks.map((cat) => {
                 const isActive = pathname === cat.href;
+                const isPrimary = cat.isPrimary;
                 return (
                   <Link
                     key={cat.name}
                     href={cat.href}
-                    className={`px-3 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-                      isActive
-                        ? "bg-white text-[#ff6a00] font-bold shadow-xs border border-slate-200"
-                        : "text-slate-700 hover:text-[#ff6a00] hover:bg-white"
+                    className={`px-3 py-1.5 whitespace-nowrap shrink-0 transition-all border-b-2 ${
+                      isPrimary
+                        ? "text-[#ff6a00] font-extrabold border-[#ff6a00]"
+                        : isActive
+                        ? "text-[#ff6a00] font-bold border-[#ff6a00]"
+                        : "text-slate-700 font-medium border-transparent hover:text-[#ff6a00] hover:border-[#ff6a00]"
                     }`}
                   >
                     {cat.name}
