@@ -110,13 +110,12 @@ export function Navbar() {
   ];
 
   const categoryLinks = [
-    { name: "All Components", href: "/shop", isPrimary: true },
-    { name: "Dev Boards & MCUs", href: "/shop?category=development-boards" },
-    { name: "Sensors & Modules", href: "/shop?category=sensors-modules" },
-    { name: "Motors & Drivers", href: "/shop?category=motors-drivers" },
-    { name: "Wireless & IoT", href: "/shop?category=esp32-iot" },
-    { name: "Project Kits", href: "/projects" },
-    { name: "PCB Fabrication", href: "/services/pcb" },
+    { name: "⚡ Electronic Components", href: "/shop", isPrimary: true },
+    { name: "💻 Laptop Servicing & Parts", href: "/services/laptop-servicing" },
+    { name: "⚡ PCB Fabrication", href: "/services/pcb" },
+    { name: "🖨️ 3D Print Enclosures", href: "/services/3d-printing" },
+    { name: "📦 Project Kits", href: "/projects" },
+    { name: "📄 IEEE Docs & Reports", href: "/services/documents" },
   ];
 
   const isServicesActive = pathname.startsWith("/services");

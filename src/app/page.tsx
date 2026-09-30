@@ -18,6 +18,7 @@ import {
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProjectDropzone } from "@/components/projects/ProjectDropzone";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
+import { BlinkitCategoryHub } from "@/components/home/BlinkitCategoryHub";
 import { getProducts, getProjectKits } from "@/lib/data";
 
 export default async function HomePage() {
@@ -57,6 +58,9 @@ export default async function HomePage() {
     <div className="flex flex-col min-h-screen bg-[#eaeded] text-slate-900 selection:bg-[#ff6a00] selection:text-white">
       {/* 1. HERO BANNER SLIDESHOW WITH BOTTOM FADE */}
       <HeroBannerSlider />
+
+      {/* 2. BLINKIT-STYLE QUICK COMMERCE VERTICAL HUBS */}
+      <BlinkitCategoryHub />
 
       {/* 2. Fix 3: FLOATING 4-CARD QUAD GRID OVERLAPPING HERO (16px radius, 0 8px 30px shadow, #F5F7FA grey background) */}
       <div className="-mt-10 sm:-mt-16 md:-mt-20 lg:-mt-24 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 w-full">
