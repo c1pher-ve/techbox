@@ -29,6 +29,11 @@ import {
 
 export function Navbar() {
   const pathname = usePathname();
+
+  // Hide Navbar completely on maintenance page for public visitors
+  if (pathname === "/maintenance") {
+    return null;
+  }
   const {
     cartCount,
     setIsCartDrawerOpen,

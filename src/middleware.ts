@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { verifySessionToken, COOKIE_NAME, LEGACY_COOKIE_NAME } from "@/lib/session";
+import { verifySessionToken, COOKIE_NAME, LEGACY_COOKIE_NAME, isSuperAdminEmail } from "@/lib/session";
 import { MAINTENANCE_CONFIG } from "@/config/maintenance";
 
 export async function middleware(request: NextRequest) {
@@ -12,7 +12,7 @@ export async function middleware(request: NextRequest) {
   let isAdminOrStaff = false;
   if (sessionCookie?.value) {
     const payload = await verifySessionToken(sessionCookie.value);
-    if (payload && (payload.role === "ADMIN" || payload.role === "STAFF")) {
+    if (payload && (payload.role === "ADMIN" || payload.role === "STAFF" || isSuperAdminEmail(payload.email))) {
       isAdminOrStaff = true;
     }
   }

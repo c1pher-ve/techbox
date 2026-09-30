@@ -57,11 +57,8 @@ export default function MaintenancePage() {
 
       {/* ─── HEADER BAR ────────────────────────────────────────────────────────── */}
       <header className="relative z-20 max-w-7xl mx-auto w-full px-6 py-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shadow-xs group-hover:scale-105 transition-transform">
-            <Image src="/logo.png" alt="Partsly Logo" width={36} height={36} className="object-contain" />
-          </div>
-          <span className="font-black text-xl text-slate-900 tracking-tight">PARTSLY</span>
+        <Link href="/" className="flex items-center group">
+          <Image src="/logo.png" alt="Partsly Logo" width={140} height={40} className="h-9 w-auto object-contain transition-transform group-hover:scale-102" priority />
         </Link>
 
         <Link

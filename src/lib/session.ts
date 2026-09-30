@@ -12,6 +12,23 @@ export interface SessionPayload {
   exp: number;
 }
 
+export const DEFAULT_ADMIN_EMAILS = [
+  "ganenakarthiks7@gmail.com",
+  "ganenakartiks7@gmail.com",
+  "ganenakarthik@gmail.com",
+];
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const clean = email.toLowerCase().trim();
+  const envEmails = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((e) => e.toLowerCase().trim())
+    .filter(Boolean);
+  const allAdminEmails = [...DEFAULT_ADMIN_EMAILS, ...envEmails];
+  return allAdminEmails.includes(clean);
+}
+
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days in seconds
 export const COOKIE_NAME = "partsly_session";
 export const LEGACY_COOKIE_NAME = "techbox_session";
