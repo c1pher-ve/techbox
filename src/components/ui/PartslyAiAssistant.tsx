@@ -8,6 +8,7 @@ import {
   Zap, Code2, ShieldCheck
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BRAND } from "@/config/brand";
 import { useApp } from "@/context/AppContext";
 
@@ -54,7 +55,8 @@ const AI_SUGGESTIONS = [
 ];
 
 export function PartslyAiAssistant() {
-  const { isCartDrawerOpen, addToCart, setIsCartDrawerOpen } = useApp();
+  const pathname = usePathname();
+  const { cartCount, isCartDrawerOpen, addToCart, setIsCartDrawerOpen } = useApp();
   const [isOpen, setIsOpen] = useState(false);
   const [inputText, setInputText] = useState("");
   const [isThinking, setIsThinking] = useState(false);
@@ -79,7 +81,15 @@ export function PartslyAiAssistant() {
     }
   }, [messages, isOpen, isThinking]);
 
-  if (isCartDrawerOpen) return null;
+  // Hide AI Assistant when on checkout, cart, admin pages, or when cart drawer is open
+  if (
+    isCartDrawerOpen ||
+    pathname.startsWith("/checkout") ||
+    pathname.startsWith("/cart") ||
+    pathname.startsWith("/admin")
+  ) {
+    return null;
+  }
 
   const handleSendMessage = (textToSend?: string) => {
     const text = (textToSend || inputText).trim();
@@ -153,7 +163,11 @@ export function PartslyAiAssistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 select-none">
+    <div
+      className={`fixed ${
+        cartCount > 0 ? "bottom-20 md:bottom-5" : "bottom-5"
+      } right-4 sm:right-5 z-50 select-none transition-all duration-300`}
+    >
       {/* Launcher Button */}
       {!isOpen && (
         <button
