@@ -7,8 +7,18 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const method = request.method.toUpperCase();
 
-  // 0. Maintenance Mode Redirect (When Active)
-  if (MAINTENANCE_CONFIG.enabled) {
+  // Check if session cookie belongs to Admin / Staff
+  const sessionCookie = request.cookies.get(COOKIE_NAME) || request.cookies.get(LEGACY_COOKIE_NAME);
+  let isAdminOrStaff = false;
+  if (sessionCookie?.value) {
+    const payload = await verifySessionToken(sessionCookie.value);
+    if (payload && (payload.role === "ADMIN" || payload.role === "STAFF")) {
+      isAdminOrStaff = true;
+    }
+  }
+
+  // 0. Maintenance Mode Redirect (Bypassed for Admins)
+  if (MAINTENANCE_CONFIG.enabled && !isAdminOrStaff) {
     const isAllowedPath =
       pathname.startsWith("/maintenance") ||
       pathname.startsWith("/admin") ||
@@ -22,8 +32,8 @@ export async function middleware(request: NextRequest) {
       const maintenanceUrl = new URL("/maintenance", request.url);
       return NextResponse.redirect(maintenanceUrl);
     }
-  } else if (pathname === "/maintenance") {
-    // If maintenance mode is turned off and user visits /maintenance, redirect to home
+  } else if (pathname === "/maintenance" && (!MAINTENANCE_CONFIG.enabled || isAdminOrStaff)) {
+    // If maintenance mode is off or user is admin, redirect from /maintenance to homepage
     const homeUrl = new URL("/", request.url);
     return NextResponse.redirect(homeUrl);
   }

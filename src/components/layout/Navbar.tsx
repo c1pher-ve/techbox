@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import { BRAND } from "@/config/brand";
+import { MAINTENANCE_CONFIG } from "@/config/maintenance";
 import {
   Search,
   ShoppingBag,
@@ -226,6 +227,21 @@ export function Navbar() {
 
   return (
     <>
+      {MAINTENANCE_CONFIG.enabled && (user?.role === "ADMIN" || user?.role === "STAFF") && (
+        <div className="bg-amber-500 text-slate-950 text-xs font-semibold px-4 py-2 text-center flex flex-wrap items-center justify-center gap-2 shadow-inner">
+          <ShieldAlert className="w-4 h-4 text-slate-950 shrink-0" />
+          <span>
+            <strong>MAINTENANCE MODE IS ACTIVE FOR PUBLIC VISITORS:</strong> You are viewing the full live site with Admin privileges.
+          </span>
+          <Link
+            href="/admin"
+            className="ml-2 bg-slate-950 text-white px-2.5 py-0.5 rounded-md text-[11px] font-medium hover:bg-slate-800 transition-colors"
+          >
+            Staff Console →
+          </Link>
+        </div>
+      )}
+
       {/* 1. MAIN STORE HEADER (Pure White Flipkart/Amazon/Robu Style) */}
       <header
         className={`sticky top-0 z-40 bg-white border-b border-slate-200 transition-shadow duration-200 ${
