@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { hashPassword, signSession, setSessionCookie } from "@/lib/auth";
+import { hashPassword, signSession, setSessionCookie, isSuperAdminEmail } from "@/lib/auth";
 import { validateAndNormalizeIndianPhone } from "@/lib/phone";
 
 export async function POST(req: Request) {
@@ -51,8 +51,8 @@ export async function POST(req: Request) {
 
     const passwordHash = await hashPassword(password);
 
-    const isSuperAdminEmail = cleanEmail === "ganenakartiks7@gmail.com";
-    const userRole = isSuperAdminEmail ? "ADMIN" : "CUSTOMER";
+    const isSuperAdmin = isSuperAdminEmail(cleanEmail);
+    const userRole = isSuperAdmin ? "ADMIN" : "CUSTOMER";
 
     // Create user and initial cart & wishlist in transaction
     const user = await prisma.user.create({

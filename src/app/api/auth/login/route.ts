@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { verifyPassword, signSession, setSessionCookie } from "@/lib/auth";
+import { verifyPassword, signSession, setSessionCookie, isSuperAdminEmail } from "@/lib/auth";
 import { validateAndNormalizeIndianPhone } from "@/lib/phone";
 import { checkRateLimit, resetRateLimit, getClientIp } from "@/lib/rateLimit";
 
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     }
 
     // Auto-promote Super Admin email if not already ADMIN
-    if (user.email && user.email.toLowerCase().trim() === "ganenakartiks7@gmail.com" && user.role !== "ADMIN") {
+    if (user.email && isSuperAdminEmail(user.email) && user.role !== "ADMIN") {
       user = await prisma.user.update({
         where: { id: user.id },
         data: { role: "ADMIN" },

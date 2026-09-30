@@ -148,6 +148,23 @@ export async function clearSessionCookie() {
   cookieStore.delete(LEGACY_COOKIE_NAME);
 }
 
+export const DEFAULT_ADMIN_EMAILS = [
+  "ganenakarthiks7@gmail.com",
+  "ganenakartiks7@gmail.com",
+  "ganenakarthik@gmail.com",
+];
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const clean = email.toLowerCase().trim();
+  const envEmails = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((e) => e.toLowerCase().trim())
+    .filter(Boolean);
+  const allAdminEmails = [...DEFAULT_ADMIN_EMAILS, ...envEmails];
+  return allAdminEmails.includes(clean);
+}
+
 /**
  * Retrieve current authenticated user from request cookie and verify database record
  */
@@ -170,8 +187,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     if (!user) return null;
 
     // Super Admin Auto-Promotion for platform owner
-    const SUPER_ADMIN_EMAILS = ["ganenakartiks7@gmail.com"];
-    if (user.email && SUPER_ADMIN_EMAILS.includes(user.email.toLowerCase().trim()) && user.role !== Role.ADMIN) {
+    if (user.email && isSuperAdminEmail(user.email) && user.role !== Role.ADMIN) {
       const updatedUser = await prisma.user.update({
         where: { id: user.id },
         data: { role: Role.ADMIN },
