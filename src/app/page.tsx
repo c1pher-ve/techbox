@@ -11,256 +11,118 @@ import {
   ShieldCheck,
   Sparkles,
   Zap,
-  Clock,
   Code,
   CheckCircle2,
+  Clock,
 } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProjectDropzone } from "@/components/projects/ProjectDropzone";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
-import { BlinkitCategoryHub } from "@/components/home/BlinkitCategoryHub";
+import { ShopTopCategories } from "@/components/home/ShopTopCategories";
 import { getProducts, getProjectKits } from "@/lib/data";
 
 export default async function HomePage() {
   const featuredProducts = await getProducts({ limit: 8 });
   const featuredKits = (await getProjectKits()).slice(0, 4);
 
-  // Amazon Quad Grid Categories Data with Pricing & Stock
-  const quadDevBoards = [
-    { name: "Arduino Uno R3", price: "₹499", stock: "In Stock", img: "/products/arduino-uno.jpg", href: "/shop?search=Arduino" },
-    { name: "ESP32 Wi-Fi + BLE", price: "₹299", stock: "In Stock", img: "/products/esp32-devkit.jpg", href: "/shop?search=ESP32" },
-    { name: "Raspberry Pi Pico W", price: "₹599", stock: "In Stock", img: "/products/rpi-pico-w.jpg", href: "/shop?search=Pico" },
-    { name: "L298N Motor Driver", price: "₹149", stock: "In Stock", img: "/products/l298n-driver.jpg", href: "/shop?search=L298N" },
-  ];
-
-  const quadSensors = [
-    { name: "Ultrasonic HC-SR04", price: "₹89", stock: "In Stock", img: "/products/hc-sr04.jpg", href: "/shop?search=HC-SR04" },
-    { name: "SG90 Micro Servo", price: "₹99", stock: "In Stock", img: "/products/sg90-servo.jpg", href: "/shop?search=Servo" },
-    { name: "0.96\" I2C OLED Display", price: "₹249", stock: "In Stock", img: "/products/oled-display.jpg", href: "/shop?search=OLED" },
-    { name: "5V Single Relay Module", price: "₹49", stock: "In Stock", img: "/products/relay-module.jpg", href: "/shop?search=Relay" },
-  ];
-
-  const quadProjectKits = [
-    { name: "IoT Smart Agriculture", price: "₹1,499", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Obstacle Avoidance Robot", price: "₹1,299", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Smart Home Automation", price: "₹1,899", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
-    { name: "Health Monitoring Band", price: "₹1,699", stock: "In Stock", img: "/banners/banner-kits.jpg", href: "/projects" },
-  ];
-
-  const quadServices = [
-    { name: "Laptop Repair & Repaste", icon: Wrench, href: "/services/laptop-servicing", desc: "Same Day Turnaround" },
-    { name: "Custom PCB Prototyping", icon: Layers, href: "/services/pcb", desc: "1-4 Layer FR-4" },
-    { name: "3D Sensor Enclosures", icon: Printer, href: "/services/3d-printing", desc: "Tough PLA/PETG" },
-    { name: "Project Documentation", icon: FileText, href: "/services/documents", desc: "IEEE & Viva Decks" },
-  ];
-
   return (
-    <div className="flex flex-col min-h-screen bg-[#eaeded] text-slate-900 selection:bg-[#ff6a00] selection:text-white">
-      {/* 1. HERO BANNER SLIDESHOW WITH BOTTOM FADE */}
+    <div className="flex flex-col min-h-screen bg-white text-slate-900 selection:bg-[#ff6a00] selection:text-white">
+
+      {/* ── 1. HERO BANNER SLIDESHOW ── */}
       <HeroBannerSlider />
 
-      {/* 2. BLINKIT-STYLE QUICK COMMERCE VERTICAL HUBS */}
-      <BlinkitCategoryHub />
+      {/* ── 2. SHOP TOP CATEGORIES (Shopcart-style colored tiles) ── */}
+      <ShopTopCategories />
 
-      {/* 3. FEATURED CATEGORY QUAD GRID */}
-      <div className="my-8 relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {/* Quad Card 1: Development Boards */}
-          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
-                Microcontrollers & Dev Boards
-              </h2>
-              <div className="grid grid-cols-2 gap-3">
-                {quadDevBoards.map((item) => (
-                  <Link key={item.name} href={item.href} className="group block text-center">
-                    {/* Fix 3: #F5F7FA Light Grey Background for Product Photos */}
-                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
-                      <Image
-                        src={item.img}
-                        alt={item.name}
-                        fill
-                        sizes="140px"
-                        className="object-contain p-2 group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    {/* Fix 6: 13px Semibold Product Title + Price/Stock Badge */}
-                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
-                      {item.name}
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
-                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Link
-              href="/shop?category=development-boards"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
-            >
-              See all development boards →
-            </Link>
+      {/* ── 3. TODAY'S DEALS PRODUCT GRID ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full">
+        {/* Section Header */}
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              Today&apos;s Deals in Electronic Components
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Handpicked parts with same-day campus dispatch
+            </p>
           </div>
-
-          {/* Quad Card 2: Sensors & Modules */}
-          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
-                Essential Sensors & Modules
-              </h2>
-              <div className="grid grid-cols-2 gap-3">
-                {quadSensors.map((item) => (
-                  <Link key={item.name} href={item.href} className="group block text-center">
-                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
-                      <Image
-                        src={item.img}
-                        alt={item.name}
-                        fill
-                        sizes="140px"
-                        className="object-contain p-2 group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
-                      {item.name}
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
-                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Link
-              href="/shop?category=sensors-modules"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
-            >
-              Explore all sensors →
-            </Link>
-          </div>
-
-          {/* Quad Card 3: Ready Project Kits */}
-          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
-                Ready Capstone Project Kits
-              </h2>
-              <div className="grid grid-cols-2 gap-3">
-                {quadProjectKits.map((item) => (
-                  <Link key={item.name} href={item.href} className="group block text-center">
-                    <div className="relative aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl overflow-hidden mb-1.5 p-2.5 flex items-center justify-center group-hover:scale-102 transition-transform duration-200">
-                      <Image
-                        src={item.img}
-                        alt={item.name}
-                        fill
-                        sizes="140px"
-                        className="object-contain p-2 group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
-                      {item.name}
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
-                      {item.price} • <span className="text-emerald-600 font-semibold">{item.stock}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <Link
-              href="/projects"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
-            >
-              Browse all project kits →
-            </Link>
-          </div>
-
-          {/* Quad Card 4: Engineering & Repair Services */}
-          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-slate-100 flex flex-col justify-between transition-all hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)]">
-            <div>
-              <h2 className="text-base font-bold text-slate-900 leading-tight mb-3">
-                Campus Engineering Services
-              </h2>
-              <div className="grid grid-cols-2 gap-3">
-                {quadServices.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link key={item.name} href={item.href} className="group block text-center">
-                      <div className="aspect-square w-full bg-[#F5F7FA] border border-slate-200/60 rounded-xl flex flex-col items-center justify-center p-2 mb-1.5 group-hover:bg-orange-50/50 group-hover:border-orange-200 transition-colors">
-                        <Icon className="w-7 h-7 text-[#ff6a00] mb-1.5 group-hover:scale-110 transition-transform" />
-                        <span className="text-[10px] text-slate-500 font-medium leading-tight">{item.desc}</span>
-                      </div>
-                      <span className="text-[13px] text-slate-900 font-semibold line-clamp-1 group-hover:text-[#ff6a00] transition-colors block">
-                        {item.name}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-            <Link
-              href="/services/pcb"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline mt-4 inline-block"
-            >
-              View fabrication hub →
-            </Link>
-          </div>
+          <Link
+            href="/shop"
+            className="hidden sm:flex items-center gap-1 text-sm font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline transition-colors"
+          >
+            <span>See all</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-      </div>
 
-      {/* 3. AMAZON FULL-WIDTH SHELF: TODAY'S DEALS IN ELECTRONICS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 w-full">
-        <div className="bg-white p-5 sm:p-6 rounded-sm shadow-xs border border-slate-200/80">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-5 gap-2 border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                Today&apos;s Deals in Electronic Components
-              </h2>
-              <span className="px-2.5 py-0.5 rounded-xs bg-emerald-50 text-emerald-800 font-bold text-xs border border-emerald-200">
-                ⚡ 10-30 MIN CAMPUS DISPATCH
-              </span>
-            </div>
+        {/* Filter Pills Row (Shopcart style) */}
+        <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1 no-scrollbar">
+          {[
+            "All Components",
+            "Microcontrollers",
+            "Sensors & Modules",
+            "Power Electronics",
+            "Displays",
+            "Wireless Modules",
+            "Passive Components",
+          ].map((filter, idx) => (
             <Link
-              href="/shop"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline flex items-center gap-1"
+              key={filter}
+              href={`/shop?filter=${filter.toLowerCase().replace(/\s+/g, "-")}`}
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-all ${
+                idx === 0
+                  ? "bg-[#ff6a00] text-white border-[#ff6a00] shadow-sm"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-[#ff6a00] hover:text-[#ff6a00]"
+              }`}
             >
-              <span>See all deals</span>
-              <ArrowRight className="w-3 h-3" />
+              {filter}
             </Link>
-          </div>
-
-          {featuredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
-              {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          ) : (
-            <div className="py-8 text-center text-slate-500 text-sm">
-              Featured components will display here.
-            </div>
-          )}
+          ))}
         </div>
-      </div>
 
-      {/* 4. AMAZON SHELF: CAPSTONE & MINI PROJECT KITS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 w-full">
-        <div className="bg-white p-5 sm:p-6 rounded-sm shadow-xs border border-slate-200/80">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-5 gap-2 border-b border-slate-100 pb-3">
+        {/* Product Grid */}
+        {featuredProducts.length > 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-16 text-center text-slate-500 text-sm bg-white rounded-2xl border border-slate-200">
+            Components will display here once catalog is loaded.
+          </div>
+        )}
+
+        {/* Mobile See All */}
+        <div className="sm:hidden mt-5 text-center">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ff6a00] text-white text-sm font-bold shadow-sm hover:bg-[#ea580c] transition-colors"
+          >
+            <span>See All Components</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ── 4. CAPSTONE PROJECT KITS SHELF ── */}
+      <section className="bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+          <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                Turnkey Engineering Capstone Kits
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+                Turnkey Engineering Project Kits
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Complete pre-tested hardware + full source code + circuit schematics + viva defense PPT
+                Pre-tested hardware + source code + schematics + viva PPT
               </p>
             </div>
             <Link
               href="/projects"
-              className="text-xs font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline flex items-center gap-1"
+              className="hidden sm:flex items-center gap-1 text-sm font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline transition-colors"
             >
-              <span>See all project kits</span>
-              <ArrowRight className="w-3 h-3" />
+              <span>See all kits</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -268,66 +130,66 @@ export default async function HomePage() {
             {featuredKits.map((kit) => (
               <div
                 key={kit.id}
-                className="rounded-sm bg-white border border-slate-200 hover:border-orange-400 transition-all flex flex-col justify-between overflow-hidden group shadow-2xs hover:shadow-md"
+                className="rounded-2xl bg-white border border-slate-200 hover:border-[#ff6a00] hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group"
               >
-                <div>
-                  <div className="relative aspect-video w-full bg-slate-50 overflow-hidden border-b border-slate-100">
-                    <Image
-                      src={kit.images[0] || "/banners/banner-kits.jpg"}
-                      alt={kit.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 300px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-xs bg-white text-[10px] font-bold text-[#ff6a00] border border-orange-200 shadow-2xs">
-                      {kit.difficulty}
-                    </div>
-                  </div>
-
-                  <div className="p-4">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
-                      <span className="font-semibold uppercase text-[10px] text-slate-500">{kit.category}</span>
-                      <span className="flex items-center gap-1 text-slate-600">
-                        <Clock className="w-3 h-3 text-[#ff6a00]" />
-                        <span>{kit.buildTime}</span>
-                      </span>
-                    </div>
-
-                    <Link href={`/projects/${kit.slug}`}>
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#ff6a00] transition-colors line-clamp-2 leading-snug">
-                        {kit.title}
-                      </h3>
-                    </Link>
-
-                    <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
-                      {kit.description}
-                    </p>
-
-                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-1 text-[11px]">
-                      <div className="flex items-center gap-1.5 text-slate-700">
-                        <Code className="w-3 h-3 text-[#ff6a00]" />
-                        <span>Full verified source code & schematics</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-700" />
-                        <span>Zero-DOA bench tested on campus</span>
-                      </div>
-                    </div>
+                {/* Image */}
+                <div className="relative aspect-video w-full bg-slate-50 overflow-hidden border-b border-slate-100">
+                  <Image
+                    src={kit.images[0] || "/banners/banner-kits.jpg"}
+                    alt={kit.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 300px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white text-[10px] font-bold text-[#ff6a00] border border-orange-200 shadow-xs">
+                    {kit.difficulty}
                   </div>
                 </div>
 
-                <div className="p-4 pt-0">
-                  <div className="flex items-baseline justify-between mb-3 pt-2">
+                {/* Content */}
+                <div className="p-4 flex flex-col flex-1">
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+                    <span className="font-semibold uppercase text-[10px]">{kit.category}</span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[#ff6a00]" />
+                      <span>{kit.buildTime}</span>
+                    </span>
+                  </div>
+
+                  <Link href={`/projects/${kit.slug}`}>
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#ff6a00] transition-colors line-clamp-2 leading-snug">
+                      {kit.title}
+                    </h3>
+                  </Link>
+
+                  <p className="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                    {kit.description}
+                  </p>
+
+                  <div className="mt-3 pt-3 border-t border-slate-100 space-y-1 text-[11px]">
+                    <div className="flex items-center gap-1.5 text-slate-700">
+                      <Code className="w-3 h-3 text-[#ff6a00]" />
+                      <span>Full verified source code & schematics</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                      <span>Zero-DOA bench tested on campus</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-baseline justify-between">
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-lg font-black text-slate-900">₹{kit.price}</span>
                       <span className="text-xs text-slate-400 line-through">₹{kit.mrp}</span>
                     </div>
-                    <span className="text-xs font-bold text-emerald-700">Save ₹{kit.mrp - kit.price}</span>
+                    <span className="text-xs font-bold text-emerald-700">
+                      Save ₹{kit.mrp - kit.price}
+                    </span>
                   </div>
 
                   <Link
                     href={`/projects/${kit.slug}`}
-                    className="w-full py-2 px-3 rounded-sm bg-[#ff6a00] hover:bg-[#ea580c] active:bg-[#d95b00] text-white border border-[#ff6a00] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
+                    className="mt-3 w-full py-2 px-3 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>View Kit Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -337,66 +199,66 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* 5. BOM SCANNER & DROPZONE IN CLEAN WHITE CARD */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 w-full">
-        <div className="bg-white p-5 sm:p-8 rounded-sm shadow-xs border border-slate-200/80">
+      {/* ── 5. BOM SCANNER / PROJECT DROPZONE ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6a00] text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff6a00] text-xs font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Smart BOM & Circuit Matcher</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
               Have a Circuit Diagram or Component BOM List?
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Upload your circuit schematic, parts list image, or Excel BOM. Our catalog engine cross-references live campus stock to build your 1-click cart.
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              Upload your circuit schematic, parts list image, or Excel BOM. Our catalog engine
+              cross-references live campus stock to build your 1-click cart.
             </p>
           </div>
-
           <ProjectDropzone />
         </div>
-      </div>
+      </section>
 
-      {/* 6. TRUST & QUALITY PILLARS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 w-full">
-        <div className="bg-white p-6 rounded-sm shadow-xs border border-slate-200/80">
+      {/* ── 6. TRUST PILLARS ── */}
+      <section className="border-t border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2.5 border border-emerald-200">
-                <Truck className="w-6 h-6" />
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200">
+                <Truck className="w-5 h-5" />
               </div>
               <h4 className="text-xs font-bold text-slate-900">10-30m Campus Delivery</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Direct to your hostel gate or lab</p>
+              <p className="text-[11px] text-slate-500">Direct to your hostel gate or lab</p>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center mb-2.5 border border-blue-200">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center border border-blue-200">
+                <ShieldCheck className="w-5 h-5" />
               </div>
               <h4 className="text-xs font-bold text-slate-900">100% Tested Zero-DOA</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Every IC power tested before dispatch</p>
+              <p className="text-[11px] text-slate-500">Every IC power tested before dispatch</p>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center mb-2.5 border border-amber-200">
-                <Code className="w-6 h-6" />
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
+                <Code className="w-5 h-5" />
               </div>
               <h4 className="text-xs font-bold text-slate-900">Code & Schematics</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Verified pinout guides & scripts</p>
+              <p className="text-[11px] text-slate-500">Verified pinout guides & scripts</p>
             </div>
 
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-orange-50 text-[#ff6a00] flex items-center justify-center mb-2.5 border border-orange-200">
-                <Zap className="w-6 h-6" />
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full bg-orange-50 text-[#ff6a00] flex items-center justify-center border border-orange-200">
+                <Zap className="w-5 h-5" />
               </div>
               <h4 className="text-xs font-bold text-slate-900">UPI & Campus Cash</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Zero payment friction for students</p>
+              <p className="text-[11px] text-slate-500">Zero payment friction for students</p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
