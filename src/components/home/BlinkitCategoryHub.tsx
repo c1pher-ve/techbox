@@ -93,31 +93,6 @@ export function BlinkitCategoryHub() {
   return (
     <section className="py-6 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Blinkit Style Yellow Header Bar */}
-        <div className="bg-[#F7C200] rounded-2xl p-4 sm:p-5 mb-6 text-slate-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm relative overflow-hidden">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black shrink-0 shadow-xs">
-              <Zap className="w-5 h-5 text-[#F7C200] fill-[#F7C200]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-wider text-slate-900">
-                <Clock className="w-3.5 h-3.5" />
-                <span>HYDERABAD CAMPUS QUICK COMMERCE</span>
-              </div>
-              <h2 className="text-lg sm:text-xl font-black text-slate-950 tracking-tight leading-none mt-0.5">
-                Blinkit-Speed Delivery to Hostel Dropzones
-              </h2>
-            </div>
-          </div>
-
-          <Link
-            href="/shop"
-            className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-xs"
-          >
-            <span>Browse All 2,000+ Items</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
 
         {/* Section Heading */}
         <div className="mb-4">
