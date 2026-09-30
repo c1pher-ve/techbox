@@ -23,6 +23,7 @@ import {
   Phone,
   Truck,
   Cpu,
+  Laptop,
 } from "lucide-react";
 
 export function Navbar() {
@@ -64,6 +65,12 @@ export function Navbar() {
   }, []);
 
   const services = [
+    {
+      name: "Laptop Servicing & Parts",
+      desc: "Repasting, RAM/SSD upgrades, screen swap & parts",
+      href: "/services/laptop-servicing",
+      icon: Laptop,
+    },
     {
       name: "Component Sourcing",
       desc: "Procure unlisted ICs, sensors & rare modules",

@@ -102,6 +102,7 @@ export function Footer() {
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Fabrication Hub</h4>
             <ul className="space-y-2 text-xs">
               <li><Link href="/build" className="hover:text-[#ff6a00] transition-colors font-bold text-[#ff6a00]">Build My Project</Link></li>
+              <li><Link href="/services/laptop-servicing" className="hover:text-[#ff6a00] transition-colors font-semibold text-slate-900">Laptop Servicing & Parts</Link></li>
               <li><Link href="/services/pcb" className="hover:text-[#ff6a00] transition-colors">PCB Manufacturing</Link></li>
               <li><Link href="/services/3d-printing" className="hover:text-[#ff6a00] transition-colors">3D Print Enclosures</Link></li>
               <li><Link href="/services/prototypes" className="hover:text-[#ff6a00] transition-colors">Working Prototypes</Link></li>
