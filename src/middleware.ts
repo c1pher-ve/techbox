@@ -1,10 +1,32 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { verifySessionToken, COOKIE_NAME, LEGACY_COOKIE_NAME } from "@/lib/session";
+import { MAINTENANCE_CONFIG } from "@/config/maintenance";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const method = request.method.toUpperCase();
+
+  // 0. Maintenance Mode Redirect (When Active)
+  if (MAINTENANCE_CONFIG.enabled) {
+    const isAllowedPath =
+      pathname.startsWith("/maintenance") ||
+      pathname.startsWith("/admin") ||
+      pathname.startsWith("/login") ||
+      pathname.startsWith("/api") ||
+      pathname.startsWith("/_next") ||
+      pathname.includes(".") || // static assets like images, favicon, icons
+      pathname === "/favicon.ico";
+
+    if (!isAllowedPath) {
+      const maintenanceUrl = new URL("/maintenance", request.url);
+      return NextResponse.redirect(maintenanceUrl);
+    }
+  } else if (pathname === "/maintenance") {
+    // If maintenance mode is turned off and user visits /maintenance, redirect to home
+    const homeUrl = new URL("/", request.url);
+    return NextResponse.redirect(homeUrl);
+  }
 
   // 0. Canonical Domain Enforcement: 301 Redirect www.partsly.in -> partsly.in (Prevents Duplicate Indexing)
   const hostHeader = request.headers.get("host") || "";
