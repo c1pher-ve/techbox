@@ -92,8 +92,9 @@ export function HeroBannerSlider() {
               className="object-cover object-center w-full h-full"
             />
 
-            {/* Fix 7: White Gradient Overlay on Left Side for High Contrast & Text Legibility */}
-            <div className="absolute inset-y-0 left-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
+            {/* 100% Solid White Left Panel to completely block & zero out baked-in background text */}
+            <div className="absolute inset-y-0 left-0 w-full sm:w-3/5 lg:w-[52%] bg-white z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 left-0 sm:left-[52%] w-full sm:w-40 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
 
             {/* Hero Text Content Container */}
             <div className="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-12 flex flex-col justify-center items-start space-y-3 sm:space-y-4">
