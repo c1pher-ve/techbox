@@ -165,19 +165,20 @@ export function PartslyAiAssistant() {
   return (
     <div
       className={`fixed ${
-        cartCount > 0 ? "bottom-20 md:bottom-5" : "bottom-5"
+        cartCount > 0 ? "bottom-24 sm:bottom-5" : "bottom-5"
       } right-4 sm:right-5 z-50 select-none transition-all duration-300`}
     >
       {/* Launcher Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow-2xl border border-slate-700 transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+          className="flex items-center gap-2 p-2.5 sm:px-4 sm:py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs shadow-2xl border border-slate-700 transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+          title="Partsly AI Assistant"
         >
-          <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#ff6a00] to-[#ea580c] flex items-center justify-center text-white shadow-md shadow-[#ff6a00]/30 group-hover:rotate-12 transition-transform">
+          <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#ff6a00] to-[#ea580c] flex items-center justify-center text-white shadow-md shadow-[#ff6a00]/30 group-hover:rotate-12 transition-transform shrink-0">
             <Sparkles className="w-4 h-4 fill-white" />
           </div>
-          <div className="text-left">
+          <div className="text-left hidden sm:block">
             <div className="text-xs font-black tracking-tight text-white flex items-center gap-1.5">
               <span>Partsly AI Assistant</span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
