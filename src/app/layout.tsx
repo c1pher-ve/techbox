@@ -111,7 +111,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { MobileStickyCartBar } from "@/components/layout/MobileStickyCartBar";
 import { PartslyAiAssistant } from "@/components/ui/PartslyAiAssistant";
 
 const organizationJsonLd = {
@@ -168,11 +167,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-slate-900">
         <AppProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-20 md:pb-0">{children}</main>
           <Footer />
           <CartDrawer />
           <FloatingCartBar />
-          <MobileStickyCartBar />
           <SearchOverlay />
           <AuthModal />
           <PartslyAiAssistant />
