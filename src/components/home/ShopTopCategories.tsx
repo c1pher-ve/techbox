@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Zap, Laptop, Plug, Printer, Package, FileText } from "lucide-react";
+import Image from "next/image";
 
 const TOP_CATEGORIES = [
   {
@@ -9,8 +9,7 @@ const TOP_CATEGORIES = [
     href: "/shop",
     bg: "bg-[#FFF3E0]",
     textColor: "text-[#d97706]",
-    icon: Zap,
-    iconColor: "text-[#f59e0b]",
+    image: "/images/categories/cat_electronics.jpg",
   },
   {
     id: "laptop",
@@ -18,8 +17,7 @@ const TOP_CATEGORIES = [
     href: "/services/laptop-servicing",
     bg: "bg-[#E3F2FD]",
     textColor: "text-[#1d4ed8]",
-    icon: Laptop,
-    iconColor: "text-[#3b82f6]",
+    image: "/images/categories/cat_laptop.jpg",
   },
   {
     id: "pcb",
@@ -27,8 +25,7 @@ const TOP_CATEGORIES = [
     href: "/services/pcb",
     bg: "bg-[#F3E5F5]",
     textColor: "text-[#7e22ce]",
-    icon: Plug,
-    iconColor: "text-[#a855f7]",
+    image: "/images/categories/cat_pcb.jpg",
   },
   {
     id: "3dprint",
@@ -36,8 +33,7 @@ const TOP_CATEGORIES = [
     href: "/services/3d-printing",
     bg: "bg-[#E8F5E9]",
     textColor: "text-[#15803d]",
-    icon: Printer,
-    iconColor: "text-[#22c55e]",
+    image: "/images/categories/cat_3dprint.jpg",
   },
   {
     id: "kits",
@@ -45,8 +41,7 @@ const TOP_CATEGORIES = [
     href: "/projects",
     bg: "bg-[#FFF8E1]",
     textColor: "text-[#b45309]",
-    icon: Package,
-    iconColor: "text-[#d97706]",
+    image: "/images/categories/cat_kits.jpg",
   },
   {
     id: "docs",
@@ -54,8 +49,7 @@ const TOP_CATEGORIES = [
     href: "/services/documents",
     bg: "bg-[#FCE4EC]",
     textColor: "text-[#be185d]",
-    icon: FileText,
-    iconColor: "text-[#ec4899]",
+    image: "/images/categories/cat_docs.jpg",
   },
 ];
 
@@ -66,25 +60,28 @@ export function ShopTopCategories() {
         Shop Our Top Categories
       </h2>
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">
-        {TOP_CATEGORIES.map((cat) => {
-          const Icon = cat.icon;
-          return (
-            <Link
-              key={cat.id}
-              href={cat.href}
-              className={`group flex flex-col items-center justify-center rounded-2xl p-3.5 sm:p-5 ${cat.bg} aspect-square transition-all duration-200 hover:scale-105 hover:shadow-md active:scale-95 border border-black/5`}
+        {TOP_CATEGORIES.map((cat) => (
+          <Link
+            key={cat.id}
+            href={cat.href}
+            className={`group flex flex-col items-center justify-between rounded-2xl p-3 sm:p-4 ${cat.bg} aspect-square transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 border border-black/5 overflow-hidden`}
+          >
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 my-auto group-hover:scale-110 transition-transform duration-300">
+              <Image
+                src={cat.image}
+                alt={cat.label}
+                fill
+                sizes="(max-width: 768px) 80px, 100px"
+                className="object-contain rounded-xl mix-blend-multiply drop-shadow-sm"
+              />
+            </div>
+            <span
+              className={`text-[11px] sm:text-xs font-extrabold text-center leading-tight ${cat.textColor}`}
             >
-              <div className="mb-1.5 sm:mb-2.5 group-hover:scale-110 transition-transform duration-200">
-                <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${cat.iconColor}`} />
-              </div>
-              <span
-                className={`text-[11px] sm:text-xs font-extrabold text-center leading-tight ${cat.textColor}`}
-              >
-                {cat.label}
-              </span>
-            </Link>
-          );
-        })}
+              {cat.label}
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );
