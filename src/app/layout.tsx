@@ -117,7 +117,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Partsly",
-  alternateName: ["partsly.in", "Partsly India", "Techbox"],
+  alternateName: ["partsly.in", "Partsly India", "Techbox Electronics"],
   url: "https://partsly.in",
   logo: "https://partsly.in/logo-icon.png",
   contactPoint: {
@@ -143,6 +143,26 @@ const websiteJsonLd = {
   },
 };
 
+const onlineStoreJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  name: "Partsly — Campus Hardware Platform",
+  url: "https://partsly.in",
+  logo: "https://partsly.in/logo-icon.png",
+  description: "India's leading campus hardware platform. 10-30 minute delivery for electronic components, microcontrollers, sensors, PCBs, 3D printing & project kits.",
+  currenciesAccepted: "INR",
+  paymentAccepted: "UPI, Razorpay, Cash on Delivery, NetBanking",
+  priceRange: "₹",
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "IN",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 1,
+    returnMethod: "https://schema.org/ReturnInStore",
+    returnFees: "https://schema.org/FreeReturn"
+  }
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -162,6 +182,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(onlineStoreJsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900">

@@ -152,6 +152,7 @@ export const DEFAULT_ADMIN_EMAILS = [
   "ganenakarthiks7@gmail.com",
   "ganenakartiks7@gmail.com",
   "ganenakarthik@gmail.com",
+  "verma.ae09@gmail.com",
 ];
 
 export function isSuperAdminEmail(email?: string | null): boolean {

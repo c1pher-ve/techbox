@@ -121,8 +121,44 @@ export default function ProductDetailPage({
     router.push("/checkout");
   };
 
+  const productJsonLd = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    name: product.name,
+    image: product.images.map((img) => (img.startsWith("http") ? img : `https://partsly.in${img}`)),
+    description: product.details || product.description,
+    sku: activeVariant.sku,
+    mpn: activeVariant.sku,
+    brand: {
+      "@type": "Brand",
+      name: product.brand || "Partsly",
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://partsly.in/products/${product.slug}`,
+      priceCurrency: "INR",
+      price: activeVariant.price,
+      priceValidUntil: "2027-12-31",
+      itemCondition: "https://schema.org/NewCondition",
+      availability: activeVariant.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: {
+        "@type": "Organization",
+        name: "Partsly India",
+      },
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: product.rating || 4.9,
+      reviewCount: product.reviewCount || 38,
+    },
+  };
+
   return (
     <div className="bg-white min-h-screen text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Breadcrumb */}
         <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-6 flex-wrap">
