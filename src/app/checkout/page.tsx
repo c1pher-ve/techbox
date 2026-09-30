@@ -75,8 +75,8 @@ export default function CheckoutPage() {
   const [deliverySpeed, setDeliverySpeed] = useState<"standard" | "urgent">("standard");
   const [deliverySlot, setDeliverySlot] = useState("Evening Slot (4:30 PM - 7:30 PM)");
 
-  // Payment State
-  const [selectedPaymentGateway, setSelectedPaymentGateway] = useState<"razorpay" | "upi_scan">("razorpay");
+  // Payment State (Default to Scan & Pay UPI while Razorpay is paused)
+  const [selectedPaymentGateway, setSelectedPaymentGateway] = useState<"razorpay" | "upi_scan">("upi_scan");
   const [utrNumber, setUtrNumber] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -877,34 +877,10 @@ export default function CheckoutPage() {
               {/* Payment Gateway Toggle Tabs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div
-                  onClick={() => setSelectedPaymentGateway("razorpay")}
-                  className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
-                    selectedPaymentGateway === "razorpay"
-                      ? "bg-orange-50/70 border-[#ff6a00] text-slate-900 ring-2 ring-[#ff6a00]/20"
-                      : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
-                  }`}
-                >
-                  <div className={`p-2 rounded-xl shrink-0 ${selectedPaymentGateway === "razorpay" ? "bg-[#ff6a00] text-white" : "bg-slate-200 text-slate-600"}`}>
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm">Razorpay Online Gateway</span>
-                      <span className="px-2 py-0.5 text-[9px] font-black uppercase rounded-full bg-[#ff6a00] text-white">
-                        Instant
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-1">
-                      UPI (GPay, PhonePe, Paytm), Credit & Debit Cards, Net Banking, Wallets. Auto-verified immediately.
-                    </p>
-                  </div>
-                </div>
-
-                <div
                   onClick={() => setSelectedPaymentGateway("upi_scan")}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
                     selectedPaymentGateway === "upi_scan"
-                      ? "bg-orange-50/70 border-[#ff6a00] text-slate-900 ring-2 ring-[#ff6a00]/20"
+                      ? "bg-orange-50/70 border-[#ff6a00] text-slate-900 ring-2 ring-[#ff6a00]/20 shadow-sm"
                       : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
                   }`}
                 >
@@ -913,10 +889,37 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-sm">Scan & Pay UPI (Manual UTR)</span>
+                      <span className="font-bold text-sm">Scan & Pay UPI (Direct QR)</span>
+                      <span className="px-2 py-0.5 text-[9px] font-black uppercase rounded-full bg-[#ff6a00] text-white">
+                        Recommended
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1">
-                      Scan QR code directly from your app and submit 12-digit bank UTR reference number.
+                      Scan QR code directly using GPay, PhonePe, Paytm, or BHIM & enter 12-digit UTR.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => setSelectedPaymentGateway("razorpay")}
+                  className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 opacity-80 ${
+                    selectedPaymentGateway === "razorpay"
+                      ? "bg-slate-100 border-slate-400 text-slate-900 ring-2 ring-slate-400/20"
+                      : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"
+                  }`}
+                >
+                  <div className={`p-2 rounded-xl shrink-0 ${selectedPaymentGateway === "razorpay" ? "bg-slate-800 text-white" : "bg-slate-200 text-slate-500"}`}>
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm text-slate-700">Razorpay Gateway</span>
+                      <span className="px-2 py-0.5 text-[9px] font-bold uppercase rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                        Paused
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      Temporarily paused for account verification. Please use Scan & Pay UPI above.
                     </p>
                   </div>
                 </div>
