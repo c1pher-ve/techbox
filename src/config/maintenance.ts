@@ -1,6 +1,6 @@
 export const MAINTENANCE_CONFIG = {
   // Toggle Maintenance Mode (Set to false when ready to go back live)
-  enabled: true,
+  enabled: false,
   title: "Under Scheduled System Maintenance",
   message: "Partsly is currently undergoing platform upgrades, database optimization, and stock inventory replenishment. We'll be back live shortly!",
   estimatedBackTime: "Expected Back Online Soon",
