@@ -145,39 +145,39 @@ export default function AIPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white selection:bg-[#ff6a00] selection:text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-[#f4f6f8] text-slate-900 selection:bg-[#ff6a00] selection:text-white flex flex-col justify-between">
       
-      {/* ── TOP HEADER BAR ── */}
-      <header className="border-b border-neutral-800 bg-[#111111]/90 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      {/* ── TOP HEADER BAR (Amazon / Flipkart Style) ── */}
+      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-40 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff6a00] to-[#ea580c] flex items-center justify-center text-white shadow-lg shadow-[#ff6a00]/30 font-black">
+          <div className="w-10 h-10 rounded-2xl bg-[#ff6a00] flex items-center justify-center text-white shadow-sm font-black">
             <Bot className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-black text-white tracking-tight">
-                PAI — Partsly Engineering AI
+              <h1 className="text-base font-black text-slate-900 tracking-tight">
+                PAI — Partsly Hardware Assistant
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold flex items-center gap-1 border border-emerald-500/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                24/7 Cloud Active
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold flex items-center gap-1 border border-emerald-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Stock Connected
               </span>
             </div>
-            <p className="text-xs text-neutral-400">
-              Hardware copilot for component selection, pinouts, BOM generation & campus stock lookup
+            <p className="text-xs text-slate-500">
+              Instant hardware component selection, BOM generator & campus delivery helper
             </p>
           </div>
         </div>
 
         <div className="hidden sm:flex items-center gap-3">
           {remainingDaily !== null && (
-            <span className="text-xs text-neutral-400 font-mono">
+            <span className="text-xs text-slate-500 font-mono">
               Daily Quota: <strong className="text-[#ff6a00]">{remainingDaily}</strong> left
             </span>
           )}
           <Link
             href="/shop"
-            className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-xs font-bold text-neutral-200 border border-neutral-700 transition-colors"
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 border border-slate-200 transition-colors shadow-xs"
           >
             ← Back to Store
           </Link>
@@ -193,9 +193,9 @@ export default function AIPage() {
             <button
               key={idx}
               onClick={() => handleSendMessage(sug.prompt)}
-              className="p-3 rounded-2xl bg-[#111111] hover:bg-[#171717] border border-neutral-800 hover:border-[#ff6a00]/50 text-left transition-all hover:scale-[1.02] cursor-pointer group"
+              className="p-3 rounded-2xl bg-white hover:bg-orange-50/80 border border-slate-200 hover:border-[#ff6a00] text-left transition-all shadow-xs cursor-pointer group"
             >
-              <div className="text-xs font-bold text-neutral-200 group-hover:text-[#ff6a00] transition-colors leading-snug">
+              <div className="text-xs font-bold text-slate-800 group-hover:text-[#ff6a00] transition-colors leading-snug">
                 {sug.label}
               </div>
             </button>
@@ -210,30 +210,30 @@ export default function AIPage() {
               className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
             >
               <div
-                className={`max-w-[92%] sm:max-w-[85%] p-4 rounded-3xl leading-relaxed text-sm whitespace-pre-wrap ${
+                className={`max-w-[95%] sm:max-w-[88%] p-4 sm:p-5 rounded-2xl leading-relaxed text-sm whitespace-pre-wrap ${
                   msg.role === "user"
-                    ? "bg-[#ff6a00] text-white font-semibold rounded-br-none shadow-lg shadow-[#ff6a00]/20"
-                    : "bg-[#111111] text-neutral-200 border border-neutral-800 rounded-bl-none shadow-md"
+                    ? "bg-[#ff6a00] text-white font-medium rounded-tr-none shadow-sm"
+                    : "bg-white text-slate-800 border border-slate-200 rounded-tl-none shadow-sm"
                 }`}
               >
                 {msg.content}
 
-                {/* Embedded Real Partsly Product Cards */}
+                {/* Embedded Amazon/Flipkart Real Product Cards */}
                 {msg.matchedProducts && msg.matchedProducts.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-neutral-800/80 space-y-3">
+                  <div className="mt-4 pt-4 border-t border-slate-200 space-y-3">
                     <div className="text-xs font-mono font-bold text-[#ff6a00] uppercase tracking-wider flex items-center gap-1.5">
                       <Zap className="w-3.5 h-3.5 text-[#ff6a00]" />
-                      <span>Verified In Stock at Partsly Store</span>
+                      <span>Verified Stock in Partsly Store</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {msg.matchedProducts.map((prod) => (
                         <div
                           key={prod.id}
-                          className="bg-[#161616] border border-neutral-800 rounded-2xl p-3.5 flex flex-col justify-between space-y-3 group hover:border-[#ff6a00] transition-all shadow-md"
+                          className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between space-y-3 group hover:border-[#ff6a00] hover:bg-white transition-all shadow-xs"
                         >
                           <div className="flex items-start gap-3">
-                            <div className="relative w-16 h-16 rounded-xl bg-white border border-neutral-700 overflow-hidden shrink-0 shadow-sm p-1">
+                            <div className="relative w-20 h-20 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 shadow-xs p-1.5">
                               <Image
                                 src={prod.image}
                                 alt={prod.name}
@@ -242,22 +242,32 @@ export default function AIPage() {
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-bold text-white group-hover:text-[#ff6a00] transition-colors line-clamp-2 leading-snug">
+                              <div className="text-xs font-bold text-slate-900 group-hover:text-[#ff6a00] transition-colors line-clamp-2 leading-snug">
                                 {prod.name}
                               </div>
-                              <div className="text-[10px] text-neutral-400 font-mono mt-1">
-                                SKU: <span className="text-neutral-300 font-semibold">{prod.sku}</span>
+                              <div className="mt-1 flex items-center gap-1.5">
+                                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
+                                  IN STOCK
+                                </span>
+                                <span className="text-[10px] text-slate-400 font-mono">
+                                  SKU: {prod.sku}
+                                </span>
                               </div>
-                              <div className="flex items-baseline gap-2 mt-1">
-                                <span className="text-sm font-black text-white">₹{prod.price}</span>
+                              <div className="flex items-baseline gap-2 mt-2">
+                                <span className="text-base font-black text-slate-900">₹{prod.price}</span>
                                 {prod.mrp > prod.price && (
-                                  <span className="text-[11px] text-neutral-500 line-through">₹{prod.mrp}</span>
+                                  <>
+                                    <span className="text-xs text-slate-400 line-through">₹{prod.mrp}</span>
+                                    <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                                      {Math.round(((prod.mrp - prod.price) / prod.mrp) * 100)}% OFF
+                                    </span>
+                                  </>
                                 )}
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 pt-2.5 border-t border-neutral-800">
+                          <div className="flex items-center gap-2 pt-3 border-t border-slate-200">
                             <button
                               onClick={() => {
                                 addToCart({
@@ -270,17 +280,17 @@ export default function AIPage() {
                                 });
                                 addToast(`Added ${prod.name} to cart!`, "success");
                               }}
-                              className="flex-1 py-2 px-3.5 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md shadow-[#ff6a00]/25 active:scale-95"
+                              className="flex-1 py-2.5 px-4 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] text-white font-black text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-95"
                             >
-                              <ShoppingBag className="w-3.5 h-3.5" />
+                              <ShoppingBag className="w-4 h-4" />
                               <span>Add to Cart</span>
                             </button>
 
                             <Link
                               href={`/products/${prod.slug}`}
                               target="_blank"
-                              className="p-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-colors cursor-pointer"
-                              title="View Product"
+                              className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer shadow-xs"
+                              title="View Product Details"
                             >
                               <ExternalLink className="w-4 h-4" />
                             </Link>
@@ -292,7 +302,7 @@ export default function AIPage() {
                 )}
               </div>
 
-              <span className="text-[10px] text-neutral-500 mt-1 px-2 font-mono">
+              <span className="text-[10px] text-slate-400 mt-1 px-2 font-mono">
                 {msg.timestamp}
               </span>
             </div>
@@ -300,44 +310,44 @@ export default function AIPage() {
 
           {/* Thinking Animation */}
           {isThinking && (
-            <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#111111] border border-neutral-800 text-neutral-400 text-xs w-fit">
+            <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white border border-slate-200 text-slate-600 text-xs w-fit shadow-xs">
               <div className="w-4 h-4 rounded-full border-2 border-[#ff6a00] border-t-transparent animate-spin" />
-              <span className="font-mono text-neutral-300">PAI Engine analyzing catalog & schema...</span>
+              <span className="font-semibold text-slate-700">Partsly Assistant searching catalog & pinouts...</span>
             </div>
           )}
 
           <div ref={messagesEndRef} />
         </div>
 
-        {/* ── INPUT BOX FOOTER ── */}
+        {/* ── INPUT BOX FOOTER (Amazon Style) ── */}
         <div className="pt-4 sticky bottom-4">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="flex items-center gap-2.5 bg-[#111111] border border-neutral-800 focus-within:border-[#ff6a00] rounded-2xl p-2 shadow-2xl transition-colors"
+            className="flex items-center gap-2 bg-white border-2 border-slate-300 focus-within:border-[#ff6a00] rounded-2xl p-1.5 shadow-lg transition-all"
           >
             <input
               type="text"
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}
-              placeholder="Ask PAI: 'ESP32 plant watering BOM', 'HC-SR04 pinout', 'Arduino vs ESP32'..."
-              className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none"
+              placeholder="Ask Partsly Assistant: 'ESP32 plant watering BOM', 'HC-SR04 pinout', 'Arduino vs ESP32'..."
+              className="flex-1 bg-transparent px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
             />
             <button
               type="submit"
               disabled={!inputQuery.trim() || isThinking}
-              className="px-5 py-3 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] disabled:opacity-40 text-white font-black text-xs flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#ff6a00]/25 shrink-0"
+              className="px-6 py-3 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] disabled:opacity-40 text-white font-black text-xs flex items-center gap-2 transition-all cursor-pointer shadow-sm shrink-0"
             >
               <span>Send</span>
               <Send className="w-4 h-4" />
             </button>
           </form>
 
-          <div className="mt-2 text-[10px] text-neutral-500 text-center font-mono flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Powered by Partsly Cloud AI • 100% Grounded in Live Campus Inventory</span>
+          <div className="mt-2 text-[10px] text-slate-500 text-center font-mono flex items-center justify-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Powered by Partsly Cloud AI • Grounded in Live Campus Inventory</span>
           </div>
         </div>
 
