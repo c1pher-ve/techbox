@@ -222,31 +222,31 @@ export default function AIPage() {
                 {msg.matchedProducts && msg.matchedProducts.length > 0 && (
                   <div className="mt-4 pt-4 border-t border-neutral-800/80 space-y-3">
                     <div className="text-xs font-mono font-bold text-[#ff6a00] uppercase tracking-wider flex items-center gap-1.5">
-                      <Zap className="w-3.5 h-3.5" />
-                      <span>Verified Stock in Partsly Store</span>
+                      <Zap className="w-3.5 h-3.5 text-[#ff6a00]" />
+                      <span>Verified In Stock at Partsly Store</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {msg.matchedProducts.map((prod) => (
                         <div
                           key={prod.id}
-                          className="bg-[#171717] border border-neutral-800 rounded-2xl p-3 flex flex-col justify-between space-y-2 group hover:border-[#ff6a00]/60 transition-all"
+                          className="bg-[#161616] border border-neutral-800 rounded-2xl p-3.5 flex flex-col justify-between space-y-3 group hover:border-[#ff6a00] transition-all shadow-md"
                         >
                           <div className="flex items-start gap-3">
-                            <div className="relative w-14 h-14 rounded-xl bg-neutral-900 border border-neutral-800 overflow-hidden shrink-0">
+                            <div className="relative w-16 h-16 rounded-xl bg-white border border-neutral-700 overflow-hidden shrink-0 shadow-sm p-1">
                               <Image
                                 src={prod.image}
                                 alt={prod.name}
                                 fill
-                                className="object-contain p-1.5"
+                                className="object-contain p-1"
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-bold text-white group-hover:text-[#ff6a00] transition-colors truncate">
+                              <div className="text-xs font-bold text-white group-hover:text-[#ff6a00] transition-colors line-clamp-2 leading-snug">
                                 {prod.name}
                               </div>
-                              <div className="text-[10px] text-neutral-400 font-mono mt-0.5">
-                                SKU: {prod.sku}
+                              <div className="text-[10px] text-neutral-400 font-mono mt-1">
+                                SKU: <span className="text-neutral-300 font-semibold">{prod.sku}</span>
                               </div>
                               <div className="flex items-baseline gap-2 mt-1">
                                 <span className="text-sm font-black text-white">₹{prod.price}</span>
@@ -257,7 +257,7 @@ export default function AIPage() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 pt-2 border-t border-neutral-800">
+                          <div className="flex items-center gap-2 pt-2.5 border-t border-neutral-800">
                             <button
                               onClick={() => {
                                 addToCart({
@@ -270,7 +270,7 @@ export default function AIPage() {
                                 });
                                 addToast(`Added ${prod.name} to cart!`, "success");
                               }}
-                              className="flex-1 py-1.5 px-3 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              className="flex-1 py-2 px-3.5 rounded-xl bg-[#ff6a00] hover:bg-[#ea580c] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md shadow-[#ff6a00]/25 active:scale-95"
                             >
                               <ShoppingBag className="w-3.5 h-3.5" />
                               <span>Add to Cart</span>
@@ -279,7 +279,7 @@ export default function AIPage() {
                             <Link
                               href={`/products/${prod.slug}`}
                               target="_blank"
-                              className="p-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                              className="p-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-colors cursor-pointer"
                               title="View Product"
                             >
                               <ExternalLink className="w-4 h-4" />
