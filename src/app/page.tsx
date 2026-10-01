@@ -31,31 +31,117 @@ export default async function HomePage() {
       {/* ── 1. HERO BANNER SLIDESHOW ── */}
       <HeroBannerSlider />
 
-      {/* ── 2. SHOP TOP CATEGORIES (Shopcart-style colored tiles) ── */}
+      {/* ── 2. AMAZON / FLIPKART STYLE FEATURE CARDS ROW ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-10 relative z-30 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            {
+              title: "Microcontrollers & IoT",
+              desc: "Arduino, ESP32, STM32 & Pi",
+              badge: "Up to 45% OFF",
+              bg: "from-amber-500 to-orange-600",
+              href: "/shop?category=development-boards",
+              icon: Zap,
+            },
+            {
+              title: "Turnkey Project Kits",
+              desc: "Pre-tested code + schematics",
+              badge: "Verified Hardware",
+              bg: "from-blue-600 to-indigo-700",
+              href: "/projects",
+              icon: Layers,
+            },
+            {
+              title: "Rapid PCB Fabrication",
+              desc: "Upload Gerber • 24h quote",
+              badge: "FR-4 Custom",
+              bg: "from-purple-600 to-pink-600",
+              href: "/services/pcb",
+              icon: Wrench,
+            },
+            {
+              title: "3D Print Enclosures",
+              desc: "PLA/Resin sensor chassis",
+              badge: "Rapid STL",
+              bg: "from-emerald-600 to-teal-700",
+              href: "/services/3d-printing",
+              icon: Printer,
+            },
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="group relative bg-white border border-slate-200 rounded-2xl p-4 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${card.bg} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-orange-100 text-[#ff6a00] font-black text-[10px] border border-orange-200">
+                    {card.badge}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#ff6a00] transition-colors leading-tight">
+                    {card.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 mt-1 leading-snug">
+                    {card.desc}
+                  </p>
+                </div>
+                <div className="mt-3 text-[11px] font-extrabold text-[#ff6a00] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span>Explore Catalog</span>
+                  <span>→</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── 3. SHOP TOP CATEGORIES ── */}
       <ShopTopCategories />
 
-      {/* ── 3. TODAY'S DEALS PRODUCT GRID ── */}
+      {/* ── 4. FLIPKART / AMAZON FLASH DEALS WITH LIVE COUNTDOWN TIMER ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full">
-        {/* Section Header */}
-        <div className="flex items-center justify-between mb-5">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-              Today&apos;s Deals in Electronic Components
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Handpicked parts with same-day campus dispatch
-            </p>
+        {/* Flipkart / Amazon Flash Deals Header Bar */}
+        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-6 shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#ff6a00] text-white flex items-center justify-center font-black text-lg shadow-md animate-pulse">
+              🔥
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
+                  Deals of the Day in Electronics
+                </h2>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold uppercase">
+                  Live Campus Stock
+                </span>
+              </div>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Handpicked components with 10-30 min express hostel dispatch
+              </p>
+            </div>
           </div>
-          <Link
-            href="/shop"
-            className="hidden sm:flex items-center gap-1 text-sm font-semibold text-[#ff6a00] hover:text-[#ea580c] hover:underline transition-colors"
-          >
-            <span>See all</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+
+          {/* Flipkart Countdown Timer Box */}
+          <div className="flex items-center gap-3 bg-slate-950/80 px-4 py-2 rounded-xl border border-slate-700/80 shrink-0">
+            <Clock className="w-4 h-4 text-[#ff6a00] animate-spin" />
+            <div className="text-xs font-mono font-bold text-slate-300 flex items-center gap-1">
+              <span className="text-white">Offer Ends In:</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#ff6a00] text-white font-black">04h</span>
+              <span>:</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#ff6a00] text-white font-black">18m</span>
+              <span>:</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#ff6a00] text-white font-black">42s</span>
+            </div>
+          </div>
         </div>
 
-        {/* Filter Pills Row (Shopcart style) */}
+        {/* Filter Pills Row (Shopcart / Flipkart style) */}
         <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1 no-scrollbar">
           {[
             "All Components",

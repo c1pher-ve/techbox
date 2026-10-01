@@ -363,20 +363,37 @@ export function Navbar() {
               </Link>
             </nav>
 
-            {/* ── Search Bar (Desktop) ── */}
-            <div className="flex-1 max-w-lg hidden md:block">
-              <button
-                onClick={() => setIsSearchOpen(true)}
-                className="w-full flex items-center justify-between h-10 px-4 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#ff6a00] rounded-lg text-slate-500 text-sm transition-all cursor-pointer shadow-sm"
-              >
-                <div className="flex items-center gap-2 overflow-hidden">
-                  <Search className="w-4 h-4 text-slate-400 shrink-0" />
-                  <span className="truncate text-slate-400 text-sm">
-                    Search Product
+            {/* ── Search Bar (Amazon / Flipkart Style) ── */}
+            <div className="flex-1 max-w-xl hidden md:block">
+              <div className="flex items-center h-10.5 bg-white border-2 border-slate-300 hover:border-[#ff6a00] rounded-xl overflow-hidden shadow-xs focus-within:border-[#ff6a00] transition-all">
+                {/* Category Prefix Dropdown */}
+                <button
+                  onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
+                  className="h-full px-3 bg-slate-100 border-r border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1 hover:bg-slate-200 shrink-0 transition-colors cursor-pointer"
+                >
+                  <span>All Parts</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                </button>
+
+                {/* Search Input Field */}
+                <button
+                  onClick={() => setIsSearchOpen(true)}
+                  className="flex-1 h-full px-3.5 flex items-center justify-between text-slate-400 text-xs text-left cursor-pointer bg-transparent hover:bg-slate-50/50"
+                >
+                  <span className="truncate font-medium text-slate-500">
+                    Search 10,000+ Electronic Parts, Arduino, Sensors, ICs...
                   </span>
-                </div>
-                <Search className="w-4 h-4 text-slate-300 shrink-0" />
-              </button>
+                </button>
+
+                {/* Amazon/Flipkart Orange Search CTA Button */}
+                <button
+                  onClick={() => setIsSearchOpen(true)}
+                  className="h-full px-5 bg-[#ff6a00] hover:bg-[#ea580c] text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer shadow-xs"
+                  title="Search Catalog"
+                >
+                  <Search className="w-4.5 h-4.5" />
+                </button>
+              </div>
             </div>
 
             {/* ── Right Actions ── */}
