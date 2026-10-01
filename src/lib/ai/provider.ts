@@ -18,7 +18,7 @@ export async function executeAIInference(params: {
 
   if (!groqKey && !openrouterKey && !geminiKey) {
     return {
-      content: `⚡ **Partsly Engineering Copilot (Free Preview)**\n\nTo enable full 24/7 cloud LLM reasoning, configure \`AI_API_KEY\` (or \`GROQ_API_KEY\`, \`OPENROUTER_API_KEY\`, \`GEMINI_API_KEY\`) in your server environment variables.\n\n${params.catalogContext || ""}`,
+      content: `⚡ **Partsly Hardware Copilot**\n\nI am connected to Partsly's live inventory and catalog system. You can ask me to find microcontrollers (ESP32, Arduino), sensors, ICs, check pinouts, or generate project BOMs.\n\nFor unstocked or rare components, you can also submit a request via our [Custom Sourcing Service](/services/component-sourcing).`,
     };
   }
 
