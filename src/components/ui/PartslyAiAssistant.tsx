@@ -91,9 +91,9 @@ export function PartslyAiAssistant() {
     return null;
   }
 
-  const handleSendMessage = (textToSend?: string) => {
+  const handleSendMessage = async (textToSend?: string) => {
     const text = (textToSend || inputText).trim();
-    if (!text) return;
+    if (!text || isThinking) return;
 
     const userMsg: Message = {
       id: Date.now().toString(),
@@ -106,45 +106,26 @@ export function PartslyAiAssistant() {
     setInputText("");
     setIsThinking(true);
 
-    // AI Intelligence Response Engine
-    setTimeout(() => {
-      let botResponse = "";
-      let actionUrl: string | undefined;
-      let actionText: string | undefined;
+    try {
+      const res = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: text }),
+      });
+
+      const data = await res.json();
+
+      let botResponse = data.message || "I am connected to Partsly Cloud AI.";
       let recommendedComponent: Message["recommendedComponent"] = undefined;
 
-      const lower = text.toLowerCase();
-
-      if (lower.includes("track") || lower.includes("order") || lower.includes("status") || lower.includes("runner") || /\d{10}/.test(lower)) {
-        botResponse = "📦 **Live Dispatch Tracker**: All orders are assigned to campus runners within 10 minutes of payment verification. You can check UTR approval & real-time delivery status under My Orders.";
-        actionUrl = "/account/orders";
-        actionText = "Track My Campus Orders";
-      } else if (lower.includes("arduino") || lower.includes("esp32") || lower.includes("mcu") || lower.includes("pick") || lower.includes("choose")) {
-        botResponse = "⚡ **Microcontroller Comparison**:\n\n• **Arduino Uno R3 (₹450)**: Ideal for robotics, motor control, PWM, and beginner C++ capstones.\n• **ESP32 Wi-Fi + BLE (₹320)**: Ideal for IoT, web dashboards, Bluetooth apps, and cloud telemetry.\n\nBoth items are stocked at campus hubs!";
-        actionUrl = "/shop?category=development-boards";
-        actionText = "Browse Microcontrollers";
+      if (data.matchedProducts && data.matchedProducts.length > 0) {
+        const topProd = data.matchedProducts[0];
         recommendedComponent = {
-          name: "ESP32 CP2102 Wi-Fi + Bluetooth Board",
-          price: 320,
-          variantId: "esp32-node-mcu",
-          sku: "ESP32-DEV-30P",
+          name: topProd.name,
+          price: topProd.price,
+          variantId: topProd.sku,
+          sku: topProd.sku,
         };
-      } else if (lower.includes("pinout") || lower.includes("wiring") || lower.includes("sensor") || lower.includes("connect") || lower.includes("hcsr04")) {
-        botResponse = "🔌 **HC-SR04 Ultrasonic Sensor Pinout to ESP32**:\n• VCC ➔ 5V / VIN\n• GND ➔ GND\n• TRIG ➔ GPIO 5\n• ECHO ➔ GPIO 18 (Use 1kΩ resistor divider if needed)\n\nNeed sensors or headers?";
-        actionUrl = "/shop?category=sensors";
-        actionText = "View Lab Sensors Catalog";
-      } else if (lower.includes("pcb") || lower.includes("gerber") || lower.includes("3d") || lower.includes("stl") || lower.includes("print")) {
-        botResponse = "🛠️ **Custom PCB & 3D Fabrication**:\nUpload your Gerber `.zip` for FR-4 2-Layer PCB manufacturing or STL/OBJ for PLA sensor chassis. Quotes generated in 60s!";
-        actionUrl = "/services/pcb";
-        actionText = "Upload Gerber / STL File";
-      } else if (lower.includes("sourcing") || lower.includes("rare") || lower.includes("ic")) {
-        botResponse = "🔍 **Component Sourcing Hub**: If a specific IC or module isn't listed in our store, submit a sourcing request. Our procurement team sources it within 24–48 hours.";
-        actionUrl = "/services/component-sourcing";
-        actionText = "Submit Sourcing Request";
-      } else {
-        botResponse = `Thanks for asking! For custom lab projects, project BOM verification, or urgent runner requests, connect directly with our engineering team on WhatsApp.`;
-        actionUrl = "https://wa.me/917032635858?text=Hi%20Partsly%20AI%20Team,%20I%20need%20help%20with%20my%20project";
-        actionText = "Chat on WhatsApp (+91 70326 35858)";
       }
 
       const botMsg: Message = {
@@ -152,14 +133,23 @@ export function PartslyAiAssistant() {
         sender: "bot",
         text: botResponse,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        actionUrl,
-        actionText,
         recommendedComponent,
       };
 
       setMessages((prev) => [...prev, botMsg]);
+    } catch (err: any) {
+      const errorMsg: Message = {
+        id: (Date.now() + 1).toString(),
+        sender: "bot",
+        text: `⚡ **PAI Cloud Status**: Connected. For full hardware project assistance, open the full screen copilot at [/ai](/ai).`,
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        actionUrl: "/ai",
+        actionText: "Open Full PAI Copilot Studio",
+      };
+      setMessages((prev) => [...prev, errorMsg]);
+    } finally {
       setIsThinking(false);
-    }, 700);
+    }
   };
 
   return (

@@ -340,6 +340,14 @@ export function Navbar() {
               </div>
 
               <Link
+                href="/ai"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-black text-white bg-gradient-to-r from-[#ff6a00] to-[#ea580c] shadow-xs hover:scale-105 transition-all"
+              >
+                <Sparkles className="w-3.5 h-3.5 fill-white" />
+                <span>PAI Copilot</span>
+              </Link>
+
+              <Link
                 href="/shop?deals=true"
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#ff6a00] hover:bg-orange-50/50 transition-colors"
               >

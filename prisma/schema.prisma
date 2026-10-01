@@ -128,6 +128,7 @@ model User {
   sourcingRequests ComponentSourcingRequest[]
   quotes        Quote[]
   storedFiles   StoredFile[]
+  aiConversations AIConversation[]
 }
 
 model College {
@@ -830,6 +831,30 @@ model SharedCart {
   updatedAt   DateTime @updatedAt
 
   @@index([shareCode])
+}
+
+model AIConversation {
+  id        String      @id @default(uuid())
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String      @default("Engineering Session")
+  messages  AIMessage[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model AIMessage {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String         // "user" | "assistant" | "system"
+  content        String
+  metadata       Json?          // Structured BOM matches, suggested product IDs, token usage
+  createdAt      DateTime       @default(now())
+
+  @@index([conversationId, createdAt])
 }
 
 
