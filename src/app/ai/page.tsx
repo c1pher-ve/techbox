@@ -158,9 +158,9 @@ export default function AIPage() {
               <h1 className="text-base font-black text-slate-900 tracking-tight">
                 PAI — Partsly Hardware Assistant
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold flex items-center gap-1 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live Stock Connected
+              <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-[#ff6a00] text-[10px] font-mono font-bold flex items-center gap-1 border border-orange-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6a00] animate-pulse" />
+                Live Catalog Connected
               </span>
             </div>
             <p className="text-xs text-slate-500">
@@ -246,7 +246,7 @@ export default function AIPage() {
                                 {prod.name}
                               </div>
                               <div className="mt-1 flex items-center gap-1.5">
-                                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
+                                <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-bold border border-slate-200">
                                   IN STOCK
                                 </span>
                                 <span className="text-[10px] text-slate-400 font-mono">
@@ -258,7 +258,7 @@ export default function AIPage() {
                                 {prod.mrp > prod.price && (
                                   <>
                                     <span className="text-xs text-slate-400 line-through">₹{prod.mrp}</span>
-                                    <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                                    <span className="text-[10px] font-black text-[#ff6a00] bg-orange-50 px-1.5 py-0.5 rounded border border-orange-200">
                                       {Math.round(((prod.mrp - prod.price) / prod.mrp) * 100)}% OFF
                                     </span>
                                   </>
@@ -288,7 +288,6 @@ export default function AIPage() {
 
                             <Link
                               href={`/products/${prod.slug}`}
-                              target="_blank"
                               className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer shadow-xs"
                               title="View Product Details"
                             >
@@ -346,8 +345,8 @@ export default function AIPage() {
           </form>
 
           <div className="mt-2 text-[10px] text-slate-500 text-center font-mono flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Powered by Partsly Cloud AI • Grounded in Live Campus Inventory</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-[#ff6a00]" />
+            <span>Powered by Partsly Cloud AI • Grounded in Live Store Inventory</span>
           </div>
         </div>
 

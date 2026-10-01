@@ -171,7 +171,7 @@ export function PartslyAiAssistant() {
           <div className="text-left hidden sm:block">
             <div className="text-xs font-black tracking-tight text-slate-900 flex items-center gap-1.5">
               <span>Partsly AI Assistant</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#ff6a00] animate-pulse" />
             </div>
             <div className="text-[10px] text-slate-500 font-normal">Component & Delivery Helper</div>
           </div>
@@ -191,7 +191,7 @@ export function PartslyAiAssistant() {
               <div>
                 <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                   <span>Partsly Hardware Assistant</span>
-                  <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-mono border border-emerald-500/30">AI Live</span>
+                  <span className="px-1.5 py-0.2 rounded bg-orange-500/20 text-[#ff6a00] text-[9px] font-mono border border-orange-500/30">AI Live</span>
                 </div>
                 <div className="text-[10px] text-slate-400">Pinouts, BOM & Order Assistance</div>
               </div>
@@ -328,7 +328,7 @@ export function PartslyAiAssistant() {
               </button>
             </form>
             <div className="mt-2 text-[10px] text-slate-500 text-center font-medium flex items-center justify-center gap-1 font-mono">
-              <ShieldCheck className="w-3 h-3 text-emerald-500" />
+              <ShieldCheck className="w-3 h-3 text-[#ff6a00]" />
               <span>Powered by Partsly Lab AI • Grounded in Store Stock</span>
             </div>
           </div>
