@@ -109,8 +109,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "DIP Version + High-Speed USB Cable A-to-B",
         sku: "UNO-R3-DIP-CABLE",
         price: 449,
-        mrp: 699,
-        discount: 36,
+        mrp: 499,
+        discount: 10,
         stock: 98
       },
       {
@@ -118,8 +118,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "SMD Economy Version + USB Cable",
         sku: "UNO-R3-SMD-CABLE",
         price: 369,
-        mrp: 549,
-        discount: 33,
+        mrp: 399,
+        discount: 8,
         stock: 54
       }
     ],
@@ -190,7 +190,7 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "Standard 5V HC-SR04",
         sku: "SEN-HCSR04-5V",
         price: 79,
-        mrp: 149,
+        mrp: 150,
         discount: 47,
         stock: 320
       },
@@ -199,8 +199,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "RCWL-9610 / HC-SR04P (3.3V & 5V Compatible for ESP32/Pico)",
         sku: "SEN-HCSR04P-WIDE",
         price: 119,
-        mrp: 199,
-        discount: 40,
+        mrp: 190,
+        discount: 37,
         stock: 140
       }
     ],
@@ -234,8 +234,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "3-Pin Module with Jumper Cable",
         sku: "SEN-DHT11-MOD",
         price: 89,
-        mrp: 160,
-        discount: 44,
+        mrp: 120,
+        discount: 26,
         stock: 210
       }
     ],
@@ -270,8 +270,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "Solid High-Contrast Blue (128x64)",
         sku: "DISP-OLED-096-BLU",
         price: 219,
-        mrp: 380,
-        discount: 42,
+        mrp: 299,
+        discount: 27,
         stock: 125
       },
       {
@@ -279,8 +279,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "Dual Color (Top 16px Yellow, Bottom 48px Blue)",
         sku: "DISP-OLED-096-YELBLU",
         price: 229,
-        mrp: 399,
-        discount: 43,
+        mrp: 299,
+        discount: 23,
         stock: 80
       }
     ],
@@ -315,8 +315,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "1x SG90 Servo with 3 Arms & Screws",
         sku: "MOT-SG90-1X",
         price: 85,
-        mrp: 150,
-        discount: 43,
+        mrp: 109,
+        discount: 22,
         stock: 450
       },
       {
@@ -324,8 +324,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "Quad Pack (4x SG90 Servos) - Best Value",
         sku: "MOT-SG90-4PK",
         price: 310,
-        mrp: 600,
-        discount: 48,
+        mrp: 399,
+        discount: 22,
         stock: 110
       }
     ],
@@ -360,8 +360,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "L298N Module with Large Heat Sink",
         sku: "DRV-L298N-MOD",
         price: 139,
-        mrp: 249,
-        discount: 44,
+        mrp: 180,
+        discount: 23,
         stock: 180
       }
     ],
@@ -396,8 +396,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "With Straight & Right-Angle Header Pins",
         sku: "SEN-MPU6050-HDR",
         price: 145,
-        mrp: 260,
-        discount: 44,
+        mrp: 199,
+        discount: 27,
         stock: 95
       }
     ],
@@ -440,8 +440,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "4-Channel Optocoupled 5V Relay",
         sku: "MOD-RELAY-4CH-5V",
         price: 189,
-        mrp: 320,
-        discount: 41,
+        mrp: 249,
+        discount: 24,
         stock: 140
       }
     ],
@@ -474,8 +474,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "Standard Matte White (830 Points)",
         sku: "PROTO-BB-830-WHT",
         price: 109,
-        mrp: 180,
-        discount: 39,
+        mrp: 149,
+        discount: 27,
         stock: 310
       }
     ],
@@ -508,8 +508,8 @@ export const FIXTURE_PRODUCTS: Product[] = [
         name: "120-Piece Trio Pack (M-M + M-F + F-F)",
         sku: "WIRE-DUPONT-120PK",
         price: 169,
-        mrp: 299,
-        discount: 43,
+        mrp: 219,
+        discount: 23,
         stock: 520
       }
     ],
