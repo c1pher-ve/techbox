@@ -12,17 +12,18 @@ export default function robots(): MetadataRoute.Robots {
           "/admin/",
           "/api/",
           "/account/",
-          "/cart/",
-          "/checkout/",
           "/maintenance/",
         ],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/admin/", "/api/", "/account/", "/checkout/"],
+        disallow: ["/admin/", "/api/", "/account/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [
+      `${baseUrl}/sitemap.xml`,
+      `${baseUrl}/sitemap2.xml`,
+    ],
   };
 }
