@@ -53,6 +53,18 @@ export default function TermsPage() {
             Component orders may be cancelled at no penalty before they are marked as <code>PACKED</code> or <code>SHIPPED</code> by our campus dispatch center. Custom fabrication orders cannot be cancelled once PCB etching or 3D filament printing has commenced.
           </p>
         </section>
+
+        <section className="space-y-3">
+          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span className="text-[#ff6a00]">5.</span> Newsletter & Communications Consent
+          </h2>
+          <p>
+            By creating an account or signing up on Partsly (partsly.in), you expressly agree to receive newsletters, promotional emails, product updates, campus delivery alerts, and marketing communications from Partsly Technologies Inc. at the email address and/or phone number provided during registration. These communications may include new product launches, exclusive student offers, restocking alerts, and platform announcements.
+          </p>
+          <p>
+            You may opt out of marketing communications at any time by clicking the &ldquo;Unsubscribe&rdquo; link in any email or by contacting us at <a href="mailto:karthik@partsly.in" className="text-[#ff6a00] underline underline-offset-2">karthik@partsly.in</a>. Transactional emails related to your orders, payments, and account security are not subject to opt-out and will continue to be sent as required.
+          </p>
+        </section>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export const BRAND = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "https://partsly.in",
 
   // Contacts
-  supportEmail: "orders@partsly.in",
+  supportEmail: "karthik@partsly.in",
   supportPhone: "+91 70326 35858",
   whatsappNumber: process.env.NEXT_PUBLIC_TECHBOX_WHATSAPP || "917032635858",
   whatsappDisplay: "+91 70326 35858",
