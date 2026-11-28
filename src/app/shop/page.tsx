@@ -16,7 +16,8 @@ function ShopContent() {
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>("featured");
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
-  const [maxPrice, setMaxPrice] = useState<number>(5000);
+  const [maxPrice, setMaxPrice] = useState<number>(25000);
+  const [visibleCount, setVisibleCount] = useState<number>(24);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -63,13 +64,21 @@ function ShopContent() {
     return price <= maxPrice;
   });
 
+  const paginatedProducts = filteredProducts.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredProducts.length;
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [selectedCategory, selectedBrand, searchQuery, inStockOnly, sortBy, maxPrice]);
+
   const resetFilters = () => {
     setSelectedCategory("all");
     setSelectedBrand("all");
     setInStockOnly(false);
     setSearchQuery("");
-    setMaxPrice(5000);
+    setMaxPrice(25000);
     setSortBy("featured");
+    setVisibleCount(24);
   };
 
   return (
@@ -117,12 +126,20 @@ function ShopContent() {
 
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-6">
+          {/* Mobile Filter Backdrop */}
+          {isMobileFilterOpen && (
+            <div
+              className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden transition-opacity"
+              onClick={() => setIsMobileFilterOpen(false)}
+            />
+          )}
+
           {/* Sidebar Filters */}
           <aside
-            className={`lg:block ${
+            className={`lg:block lg:static lg:translate-x-0 lg:w-auto lg:p-0 lg:bg-transparent lg:shadow-none transition-transform duration-300 ease-out ${
               isMobileFilterOpen
-                ? "fixed inset-0 z-50 bg-white p-6 overflow-y-auto"
-                : "hidden"
+                ? "fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-white p-6 overflow-y-auto shadow-2xl translate-x-0"
+                : "fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] bg-white p-6 overflow-y-auto -translate-x-full hidden"
             }`}
           >
             <div className="space-y-6">
@@ -254,12 +271,12 @@ function ShopContent() {
               <div>
                 <div className="flex justify-between text-xs mb-2">
                   <span className="font-bold text-slate-700">Max Price</span>
-                  <span className="text-[#ff6a00] font-black">₹{maxPrice}</span>
+                  <span className="text-[#ff6a00] font-black">₹{maxPrice.toLocaleString("en-IN")}</span>
                 </div>
                 <input
                   type="range"
                   min="50"
-                  max="5000"
+                  max="25000"
                   step="50"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
@@ -267,7 +284,7 @@ function ShopContent() {
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-mono">
                   <span>₹50</span>
-                  <span>₹5,000+</span>
+                  <span>₹25,000+</span>
                 </div>
               </div>
 
@@ -377,11 +394,24 @@ function ShopContent() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
+                  {paginatedProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="pt-4 flex flex-col items-center gap-2">
+                    <button
+                      onClick={() => setVisibleCount((prev) => prev + 24)}
+                      className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-[#ff6a00] text-white hover:text-black font-extrabold text-xs transition-colors shadow-sm cursor-pointer"
+                    >
+                      Load More Components ({filteredProducts.length - visibleCount} remaining)
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
             {/* Custom Sourcing Callout Banner */}

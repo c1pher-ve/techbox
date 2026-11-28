@@ -19,6 +19,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { ProjectDropzone } from "@/components/projects/ProjectDropzone";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
 import { ShopTopCategories } from "@/components/home/ShopTopCategories";
+import { NextDeliveryTimer } from "@/components/home/NextDeliveryTimer";
 import { getProducts, getProjectKits } from "@/lib/data";
 
 export default async function HomePage() {
@@ -127,41 +128,32 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Countdown Timer Box */}
-          <div className="flex items-center gap-2.5 bg-white px-4 py-2 rounded-xl border border-orange-200 shadow-2xs shrink-0">
-            <Clock className="w-4 h-4 text-[#ff6a00]" />
-            <div className="text-xs font-mono font-bold text-slate-700 flex items-center gap-1">
-              <span className="text-slate-900 font-extrabold">Ends In:</span>
-              <span className="px-2 py-0.5 rounded bg-[#ff6a00] text-white font-black">04h</span>
-              <span>:</span>
-              <span className="px-2 py-0.5 rounded bg-[#ff6a00] text-white font-black">18m</span>
-              <span>:</span>
-              <span className="px-2 py-0.5 rounded bg-[#ff6a00] text-white font-black">42s</span>
-            </div>
-          </div>
+          {/* Live Next Campus Dispatch Timer */}
+          <NextDeliveryTimer />
         </div>
 
         {/* Filter Pills Row */}
         <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1 no-scrollbar">
           {[
-            "All Components",
-            "Microcontrollers",
-            "Sensors & Modules",
-            "Power Electronics",
-            "Displays",
-            "Wireless Modules",
-            "Passive Components",
-          ].map((filter, idx) => (
+            { label: "All Components", href: "/shop" },
+            { label: "Development Boards", href: "/shop?category=development-boards" },
+            { label: "ESP32 & IoT", href: "/shop?category=esp32-iot" },
+            { label: "Sensors & Modules", href: "/shop?category=sensors-modules" },
+            { label: "Displays & OLEDs", href: "/shop?category=displays" },
+            { label: "Motors & Drivers", href: "/shop?category=motors-drivers" },
+            { label: "Power & Batteries", href: "/shop?category=power-batteries" },
+            { label: "Prototyping & Wires", href: "/shop?category=prototyping-wires" },
+          ].map((pill, idx) => (
             <Link
-              key={filter}
-              href={`/shop?filter=${filter.toLowerCase().replace(/\s+/g, "-")}`}
+              key={pill.label}
+              href={pill.href}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-all ${
                 idx === 0
                   ? "bg-[#ff6a00] text-white border-[#ff6a00] shadow-2xs font-extrabold"
                   : "bg-white text-slate-700 border-slate-200 hover:border-[#ff6a00] hover:text-[#ff6a00]"
               }`}
             >
-              {filter}
+              {pill.label}
             </Link>
           ))}
         </div>

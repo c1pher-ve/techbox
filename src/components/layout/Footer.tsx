@@ -81,6 +81,12 @@ export function Footer() {
                 <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>Helpline & WhatsApp Support: +91 70326 35858</span>
               </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#ff6a00] shrink-0" />
+                <a href={`mailto:${BRAND.supportEmail}`} className="hover:text-[#ff6a00] transition-colors">
+                  {BRAND.supportEmail}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -119,7 +125,6 @@ export function Footer() {
               <li><Link href="/faq" className="hover:text-[#ff6a00] transition-colors">FAQs & Viva Help</Link></li>
               <li><Link href="/account/orders" className="hover:text-[#ff6a00] transition-colors">Track Campus Order</Link></li>
               <li><Link href="/account/support" className="hover:text-[#ff6a00] transition-colors">Submit Support Ticket</Link></li>
-              <li><Link href="/admin" className="hover:text-slate-900 transition-colors text-slate-400">Staff Console</Link></li>
             </ul>
           </div>
         </div>
@@ -133,6 +138,8 @@ export function Footer() {
             <Link href="/shipping-policy" className="hover:text-slate-800">Shipping Policy</Link>
             <span>•</span>
             <Link href="/returns" className="hover:text-slate-800">Returns & Refunds</Link>
+            <span>•</span>
+            <Link href="/cancellation" className="hover:text-slate-800">Cancellation</Link>
             <span>•</span>
             <Link href="/privacy" className="hover:text-slate-800">Privacy</Link>
             <span>•</span>
