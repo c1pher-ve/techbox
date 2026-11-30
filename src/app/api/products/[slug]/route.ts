@@ -8,15 +8,17 @@ export async function GET(
   try {
     const { slug } = await params;
 
-    if (!process.env.DATABASE_URL) {
-      const staticMatch = getCatalogProductBySlug(slug);
-      if (!staticMatch) {
-        return NextResponse.json({ error: "Product not found" }, { status: 404 });
-      }
+    // Check static generated catalog first
+    const staticMatch = getCatalogProductBySlug(slug);
+    if (staticMatch) {
       return NextResponse.json({
         product: { ...staticMatch.product, reviews: [] },
         related: staticMatch.related,
       });
+    }
+
+    if (!process.env.DATABASE_URL) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
     const { prisma } = await import("@/lib/prisma");

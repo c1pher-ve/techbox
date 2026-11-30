@@ -25,8 +25,29 @@ export function loadGeneratedCatalog(): CatalogStore {
     return globalForCatalog.__partslyGeneratedCatalog;
   }
 
-  const filePath = path.join(process.cwd(), "data", "catalog-generated.json");
-  if (!fs.existsSync(filePath)) {
+  const candidatePaths = [
+    path.join(process.cwd(), "data", "catalog-generated.json"),
+    path.resolve("./data/catalog-generated.json"),
+    path.join(__dirname, "..", "..", "..", "data", "catalog-generated.json"),
+    path.join(__dirname, "..", "..", "data", "catalog-generated.json"),
+    path.join(__dirname, "..", "data", "catalog-generated.json"),
+    path.join(__dirname, "data", "catalog-generated.json"),
+  ];
+
+  let filePath: string | undefined;
+  for (const p of candidatePaths) {
+    try {
+      if (fs.existsSync(p)) {
+        filePath = p;
+        break;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!filePath) {
+    console.warn("Could not find catalog-generated.json in candidate paths:", candidatePaths);
     return { products: [], bySlug: new Map(), categories: [], brands: [] };
   }
 

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { queryCatalogProducts } from "@/lib/data/serverCatalog";
 import { MatchedProduct } from "./types";
 
 /**
@@ -105,6 +106,27 @@ export async function retrieveCatalogContext(query: string): Promise<{
       });
     });
 
+    if (matchedProducts.length === 0) {
+      const staticRes = queryCatalogProducts({ q: query, limit: 8 });
+      staticRes.products.forEach((p) => {
+        const v = p.variants[0];
+        if (!v) return;
+        matchedProducts.push({
+          id: p.id,
+          name: p.name,
+          slug: p.slug,
+          price: v.price,
+          mrp: v.mrp,
+          stock: v.stock,
+          sku: v.sku,
+          brand: p.brand,
+          category: p.category,
+          image: p.images[0] || "/logo-icon.png",
+          isAvailable: v.stock > 0,
+        });
+      });
+    }
+
     // Format prompt context for LLM
     let catalogPromptText = "";
 
@@ -128,7 +150,32 @@ export async function retrieveCatalogContext(query: string): Promise<{
 
     return { catalogPromptText, matchedProducts };
   } catch (error) {
-    console.error("Error retrieving catalog context:", error);
-    return { catalogPromptText: "Catalog retrieval temporarily unavailable.", matchedProducts: [] };
+    console.warn("Prisma error in AI retrieval, using static catalog:", error);
+    try {
+      const staticRes = queryCatalogProducts({ q: query, limit: 8 });
+      const matchedProducts: MatchedProduct[] = [];
+      let catalogPromptText = "\n\nVERIFIED PARTSLY CATALOG ITEMS CURRENTLY IN STOCK:\n";
+      staticRes.products.forEach((p) => {
+        const v = p.variants[0];
+        if (!v) return;
+        matchedProducts.push({
+          id: p.id,
+          name: p.name,
+          slug: p.slug,
+          price: v.price,
+          mrp: v.mrp,
+          stock: v.stock,
+          sku: v.sku,
+          brand: p.brand,
+          category: p.category,
+          image: p.images[0] || "/logo-icon.png",
+          isAvailable: v.stock > 0,
+        });
+        catalogPromptText += `- Product Name: ${p.name}\n  SKU: ${v.sku}\n  Price: ₹${v.price} (MRP: ₹${v.mrp})\n  Stock Status: ${v.stock > 0 ? `In Stock (${v.stock} units ready at campus hub)` : "Out of Stock"}\n  Category: ${p.category} | Brand: ${p.brand}\n  Product URL: /products/${p.slug}\n\n`;
+      });
+      return { catalogPromptText, matchedProducts };
+    } catch {
+      return { catalogPromptText: "Catalog retrieval temporarily unavailable.", matchedProducts: [] };
+    }
   }
 }

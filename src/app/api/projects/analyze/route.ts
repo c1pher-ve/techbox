@@ -31,17 +31,40 @@ export async function POST(req: Request) {
       .map((l) => l.trim())
       .filter((l) => l.length > 2 && !l.startsWith("#") && !l.toLowerCase().startsWith("extracted from"));
 
-    // Fetch products with variants & inventory from database
-    const dbProducts = await prisma.product.findMany({
-      include: {
-        variants: {
+    // Fetch products with variants & inventory from database or generated catalog
+    let dbProducts: any[] = [];
+    try {
+      if (process.env.DATABASE_URL) {
+        dbProducts = await prisma.product.findMany({
           include: {
-            inventory: true,
+            variants: {
+              include: {
+                inventory: true,
+              },
+            },
+            category: true,
           },
-        },
-        category: true,
-      },
-    });
+        });
+      }
+    } catch {
+      // ignore
+    }
+
+    if (dbProducts.length === 0) {
+      const { loadGeneratedCatalog } = await import("@/lib/data/serverCatalog");
+      const generated = loadGeneratedCatalog();
+      dbProducts = generated.products.map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: { name: p.category },
+        variants: p.variants.map((v) => ({
+          id: v.id,
+          sku: v.sku,
+          price: v.price,
+          inventory: { available: v.stock },
+        })),
+      }));
+    }
 
     const matchedComponents: any[] = [];
 
@@ -81,7 +104,7 @@ export async function POST(req: Request) {
         // Token intersection
         const pTokens = pNameLower.split(/\s+/);
         const lineTokens = cleanKeyword.split(/\s+/).filter((t) => t.length > 2);
-        const overlap = lineTokens.filter((t) => pTokens.some((pt) => pt.includes(t) || t.includes(pt)));
+        const overlap = lineTokens.filter((t) => pTokens.some((pt: string) => pt.includes(t) || t.includes(pt)));
 
         if (overlap.length > 0) {
           const score = (overlap.length / Math.max(pTokens.length, lineTokens.length)) * 0.9;

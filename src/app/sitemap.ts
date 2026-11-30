@@ -50,24 +50,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let dynamicRoutes: MetadataRoute.Sitemap = [];
 
   try {
-    // 1. Product pages from Database (if connected) or static JSON catalog
+    // 1. Product pages from static JSON catalog (4.8k items) or Database
     let productRoutes: MetadataRoute.Sitemap = [];
     let categoryRoutes: MetadataRoute.Sitemap = [];
 
-    if (process.env.DATABASE_URL) {
-      const products = await prisma.product.findMany({
-        select: { slug: true, updatedAt: true },
-      });
-      productRoutes = products.map((p) => ({
-        url: `${baseUrl}/products/${p.slug}`,
-        lastModified: p.updatedAt || new Date(),
-        changeFrequency: "daily",
-        priority: 0.8,
-      }));
-    }
-
-    if (productRoutes.length === 0) {
-      const generated = loadGeneratedCatalog();
+    const generated = loadGeneratedCatalog();
+    if (generated.products.length > 0 && process.env.USE_DATABASE_CATALOG !== "true") {
       productRoutes = generated.products.map((p) => ({
         url: `${baseUrl}/products/${p.slug}`,
         lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
@@ -79,6 +67,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(),
         changeFrequency: "daily",
         priority: 0.85,
+      }));
+    } else if (process.env.DATABASE_URL) {
+      const products = await prisma.product.findMany({
+        select: { slug: true, updatedAt: true },
+      });
+      productRoutes = products.map((p) => ({
+        url: `${baseUrl}/products/${p.slug}`,
+        lastModified: p.updatedAt || new Date(),
+        changeFrequency: "daily",
+        priority: 0.8,
       }));
     }
 

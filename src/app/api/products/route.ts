@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
-import { queryCatalogProducts } from "@/lib/data/serverCatalog";
+import { queryCatalogProducts, loadGeneratedCatalog } from "@/lib/data/serverCatalog";
 
 export async function GET(req: Request) {
   try {
@@ -15,6 +15,14 @@ export async function GET(req: Request) {
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
     const limit = Math.min(5000, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
     const skip = (page - 1) * limit;
+
+    // Use generated catalog of 4,845 items by default (unless explicitly overridden)
+    const catalog = loadGeneratedCatalog();
+    if (catalog.products.length > 0 && process.env.USE_DATABASE_CATALOG !== "true") {
+      return NextResponse.json(
+        queryCatalogProducts({ q, category, brand, inStock, maxPrice, sort, page, limit })
+      );
+    }
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json(

@@ -2,10 +2,23 @@ import { NextResponse } from "next/server";
 import { loadGeneratedCatalog } from "@/lib/data/serverCatalog";
 
 export async function GET() {
+  const staticCatalog = loadGeneratedCatalog();
+  if (staticCatalog.categories && staticCatalog.categories.length > 0 && process.env.USE_DATABASE_CATALOG !== "true") {
+    return NextResponse.json({
+      categories: staticCatalog.categories.map((c) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        icon: c.icon,
+        productCount: c.count || 0,
+      })),
+    });
+  }
+
   if (process.env.DATABASE_URL) {
     try {
       const { prisma } = await import("@/lib/prisma");
-      const categories = await prisma.category.findMany({
+      const dbCategories = await prisma.category.findMany({
         include: {
           _count: {
             select: { products: true },
@@ -14,9 +27,9 @@ export async function GET() {
         orderBy: { name: "asc" },
       });
 
-      if (categories.length > 0) {
+      if (dbCategories.length > 0) {
         return NextResponse.json({
-          categories: categories.map((c) => ({
+          categories: dbCategories.map((c) => ({
             id: c.id,
             name: c.name,
             slug: c.slug,
@@ -32,9 +45,8 @@ export async function GET() {
     }
   }
 
-  const { categories } = loadGeneratedCatalog();
   return NextResponse.json({
-    categories: categories.map((c) => ({
+    categories: staticCatalog.categories.map((c) => ({
       id: c.id,
       name: c.name,
       slug: c.slug,
