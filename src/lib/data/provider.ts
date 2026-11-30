@@ -37,6 +37,28 @@ export interface DataProvider {
  */
 class DevelopmentFixtureProvider implements DataProvider {
   async getProducts(params?: ProductFilterParams): Promise<Product[]> {
+    if (typeof window !== "undefined") {
+      try {
+        const sp = new URLSearchParams();
+        if (params?.category && params.category !== "all") sp.set("category", params.category);
+        if (params?.brand && params.brand !== "all") sp.set("brand", params.brand);
+        if (params?.query) sp.set("q", params.query);
+        if (params?.inStock) sp.set("inStock", "true");
+        if (params?.sort) sp.set("sort", params.sort);
+        sp.set("limit", String(params?.limit || 200));
+        if (params?.offset && params?.limit) {
+          sp.set("page", String(Math.floor(params.offset / params.limit) + 1));
+        }
+        const res = await fetch(`/api/products?${sp.toString()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.products)) return data.products;
+        }
+      } catch {
+        // Fallback to local fixtures
+      }
+    }
+
     let result = [...FIXTURE_PRODUCTS];
 
     if (!params) return result;
@@ -100,20 +122,60 @@ class DevelopmentFixtureProvider implements DataProvider {
   }
 
   async getProductBySlug(slug: string): Promise<Product | null> {
+    if (typeof window !== "undefined") {
+      try {
+        const res = await fetch(`/api/products/${encodeURIComponent(slug)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.product) return data.product;
+        }
+      } catch {
+        // Fallback to local fixtures
+      }
+    }
     const product = FIXTURE_PRODUCTS.find((p) => p.slug === slug);
     return product ? { ...product } : null;
   }
 
   async getProductById(id: string): Promise<Product | null> {
-    const product = FIXTURE_PRODUCTS.find((p) => p.id === id);
-    return product ? { ...product } : null;
+    return this.getProductBySlug(id);
   }
 
   async getCategories(): Promise<Category[]> {
+    if (typeof window !== "undefined") {
+      try {
+        const res = await fetch("/api/categories");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.categories)) {
+            return data.categories.map((c: { id: string; name: string; slug: string; icon?: string; productCount?: number; count?: number }) => ({
+              id: c.id,
+              name: c.name,
+              slug: c.slug,
+              icon: c.icon || "Cpu",
+              count: c.productCount ?? c.count ?? 0,
+            }));
+          }
+        }
+      } catch {
+        // Fallback
+      }
+    }
     return [...CATEGORIES];
   }
 
   async getBrands(): Promise<Brand[]> {
+    if (typeof window !== "undefined") {
+      try {
+        const res = await fetch("/api/brands");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.brands)) return data.brands;
+        }
+      } catch {
+        // Fallback
+      }
+    }
     return [...BRANDS];
   }
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
+import { queryCatalogProducts } from "@/lib/data/serverCatalog";
 
 export async function GET(req: Request) {
   try {
@@ -11,8 +12,14 @@ export async function GET(req: Request) {
     const inStock = searchParams.get("inStock") === "true";
     const sort = searchParams.get("sort") || "featured";
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-    const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
+    const limit = Math.min(500, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
     const skip = (page - 1) * limit;
+
+    if (!process.env.DATABASE_URL) {
+      return NextResponse.json(
+        queryCatalogProducts({ q, category, brand, inStock, sort, page, limit })
+      );
+    }
 
     const where: Prisma.ProductWhereInput = {};
 
@@ -138,10 +145,18 @@ export async function GET(req: Request) {
       totalPages: Math.ceil(total / limit),
     });
   } catch (error) {
-    console.error("Error fetching products:", error);
+    console.warn("Prisma unavailable, falling back to static JSON catalog:", error);
+    const { searchParams } = new URL(req.url);
     return NextResponse.json(
-      { error: "Failed to fetch products" },
-      { status: 500 }
+      queryCatalogProducts({
+        q: searchParams.get("q")?.trim(),
+        category: searchParams.get("category"),
+        brand: searchParams.get("brand"),
+        inStock: searchParams.get("inStock") === "true",
+        sort: searchParams.get("sort") || "featured",
+        page: Math.max(1, parseInt(searchParams.get("page") || "1", 10)),
+        limit: Math.min(500, Math.max(1, parseInt(searchParams.get("limit") || "50", 10))),
+      })
     );
   }
 }

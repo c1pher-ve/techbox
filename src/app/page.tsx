@@ -20,10 +20,11 @@ import { ProjectDropzone } from "@/components/projects/ProjectDropzone";
 import { HeroBannerSlider } from "@/components/home/HeroBannerSlider";
 import { ShopTopCategories } from "@/components/home/ShopTopCategories";
 import { NextDeliveryTimer } from "@/components/home/NextDeliveryTimer";
-import { getProducts, getProjectKits } from "@/lib/data";
+import { getProjectKits } from "@/lib/data";
+import { queryCatalogProducts } from "@/lib/data/serverCatalog";
 
 export default async function HomePage() {
-  const featuredProducts = await getProducts({ limit: 8 });
+  const { products: featuredProducts } = queryCatalogProducts({ limit: 8, inStock: true, sort: "featured" });
   const featuredKits = (await getProjectKits()).slice(0, 4);
 
   return (

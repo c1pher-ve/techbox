@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
-import { getProjectKits, getCategories } from "@/lib/data";
+import { getProjectKits } from "@/lib/data";
+import { loadGeneratedCatalog } from "@/lib/data/serverCatalog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://partsly.in";
@@ -49,18 +50,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let dynamicRoutes: MetadataRoute.Sitemap = [];
 
   try {
-    // 1. Product pages from Database
-    const products = await prisma.product.findMany({
-      select: { slug: true, updatedAt: true },
-      take: 200,
-    });
+    // 1. Product pages from Database (if connected) or static JSON catalog
+    let productRoutes: MetadataRoute.Sitemap = [];
+    let categoryRoutes: MetadataRoute.Sitemap = [];
 
-    const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
-      url: `${baseUrl}/products/${p.slug}`,
-      lastModified: p.updatedAt || new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    }));
+    if (process.env.DATABASE_URL) {
+      const products = await prisma.product.findMany({
+        select: { slug: true, updatedAt: true },
+      });
+      productRoutes = products.map((p) => ({
+        url: `${baseUrl}/products/${p.slug}`,
+        lastModified: p.updatedAt || new Date(),
+        changeFrequency: "daily",
+        priority: 0.8,
+      }));
+    }
+
+    if (productRoutes.length === 0) {
+      const generated = loadGeneratedCatalog();
+      productRoutes = generated.products.map((p) => ({
+        url: `${baseUrl}/products/${p.slug}`,
+        lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
+        changeFrequency: "daily",
+        priority: 0.8,
+      }));
+      categoryRoutes = generated.categories.map((cat) => ({
+        url: `${baseUrl}/shop?category=${cat.slug}`,
+        lastModified: new Date(),
+        changeFrequency: "daily",
+        priority: 0.85,
+      }));
+    }
 
     // 2. Project Kit pages
     const projectKits = await getProjectKits();
@@ -71,18 +91,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }));
 
-    // 3. Category pages
-    const categories = await getCategories();
-    const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
-      url: `${baseUrl}/shop?category=${cat.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.85,
-    }));
-
     dynamicRoutes = [...productRoutes, ...kitRoutes, ...categoryRoutes];
   } catch {
-    // Fallback if DB isn't reached during static export
+    // Fallback to static JSON catalog if DB isn't reached
+    const generated = loadGeneratedCatalog();
+    dynamicRoutes = generated.products.map((p) => ({
+      url: `${baseUrl}/products/${p.slug}`,
+      lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    }));
   }
 
   return [...staticRoutes, ...dynamicRoutes];

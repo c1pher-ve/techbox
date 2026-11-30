@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getCatalogProductBySlug } from "@/lib/data/serverCatalog";
 
 export async function GET(
   req: Request,
@@ -7,6 +8,17 @@ export async function GET(
 ) {
   try {
     const { slug } = await params;
+
+    if (!process.env.DATABASE_URL) {
+      const staticMatch = getCatalogProductBySlug(slug);
+      if (!staticMatch) {
+        return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      }
+      return NextResponse.json({
+        product: { ...staticMatch.product, reviews: [] },
+        related: staticMatch.related,
+      });
+    }
 
     const product = await prisma.product.findFirst({
       where: {
@@ -127,10 +139,15 @@ export async function GET(
       related: formattedRelated,
     });
   } catch (error) {
-    console.error("Error fetching product by slug:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch product details" },
-      { status: 500 }
-    );
+    console.warn("Prisma unavailable for product slug, falling back to static JSON catalog:", error);
+    const { slug } = await params;
+    const staticMatch = getCatalogProductBySlug(slug);
+    if (!staticMatch) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    }
+    return NextResponse.json({
+      product: { ...staticMatch.product, reviews: [] },
+      related: staticMatch.related,
+    });
   }
 }
