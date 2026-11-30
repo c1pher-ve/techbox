@@ -1,31 +1,33 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 import { loadGeneratedCatalog } from "@/lib/data/serverCatalog";
 
 export async function GET() {
-  try {
-    const brands = await prisma.brand.findMany({
-      include: {
-        _count: {
-          select: { products: true },
+  if (process.env.DATABASE_URL) {
+    try {
+      const { prisma } = await import("@/lib/prisma");
+      const brands = await prisma.brand.findMany({
+        include: {
+          _count: {
+            select: { products: true },
+          },
         },
-      },
-      orderBy: { name: "asc" },
-    });
-
-    if (brands.length > 0) {
-      return NextResponse.json({
-        brands: brands.map((b) => ({
-          id: b.id,
-          name: b.name,
-          slug: b.slug,
-          logo: b.logo,
-          productCount: b._count.products,
-        })),
+        orderBy: { name: "asc" },
       });
+
+      if (brands.length > 0) {
+        return NextResponse.json({
+          brands: brands.map((b) => ({
+            id: b.id,
+            name: b.name,
+            slug: b.slug,
+            logo: b.logo,
+            productCount: b._count.products,
+          })),
+        });
+      }
+    } catch {
+      // Fallback to static JSON catalog when DB is not connected
     }
-  } catch {
-    // Fallback to static JSON catalog when DB is not connected
   }
 
   const { brands } = loadGeneratedCatalog();
@@ -34,7 +36,7 @@ export async function GET() {
       id: b.id,
       name: b.name,
       slug: b.slug,
-      productCount: b.count || 0,
+      productCount: (b as { count?: number }).count || 0,
     })),
   });
 }

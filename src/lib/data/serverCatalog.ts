@@ -59,12 +59,18 @@ export function queryCatalogProducts(opts: {
   category?: string | null;
   brand?: string | null;
   inStock?: boolean;
+  maxPrice?: number;
   sort?: string;
   page?: number;
   limit?: number;
 }) {
   const { products } = loadGeneratedCatalog();
   let result = products;
+
+  if (opts.maxPrice !== undefined && opts.maxPrice > 0) {
+    const cap = opts.maxPrice;
+    result = result.filter((p) => (p.variants?.[0]?.price || 0) <= cap);
+  }
 
   if (opts.category && opts.category !== "all") {
     const catLower = opts.category.toLowerCase();

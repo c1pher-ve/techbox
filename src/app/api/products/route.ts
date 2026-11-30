@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { Prisma } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 import { queryCatalogProducts } from "@/lib/data/serverCatalog";
 
 export async function GET(req: Request) {
@@ -10,16 +9,20 @@ export async function GET(req: Request) {
     const category = searchParams.get("category");
     const brand = searchParams.get("brand");
     const inStock = searchParams.get("inStock") === "true";
+    const maxPriceRaw = searchParams.get("maxPrice");
+    const maxPrice = maxPriceRaw ? parseFloat(maxPriceRaw) : undefined;
     const sort = searchParams.get("sort") || "featured";
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-    const limit = Math.min(500, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
+    const limit = Math.min(5000, Math.max(1, parseInt(searchParams.get("limit") || "50", 10)));
     const skip = (page - 1) * limit;
 
     if (!process.env.DATABASE_URL) {
       return NextResponse.json(
-        queryCatalogProducts({ q, category, brand, inStock, sort, page, limit })
+        queryCatalogProducts({ q, category, brand, inStock, maxPrice, sort, page, limit })
       );
     }
+
+    const { prisma } = await import("@/lib/prisma");
 
     const where: Prisma.ProductWhereInput = {};
 
@@ -147,15 +150,17 @@ export async function GET(req: Request) {
   } catch (error) {
     console.warn("Prisma unavailable, falling back to static JSON catalog:", error);
     const { searchParams } = new URL(req.url);
+    const maxPriceRaw = searchParams.get("maxPrice");
     return NextResponse.json(
       queryCatalogProducts({
         q: searchParams.get("q")?.trim(),
         category: searchParams.get("category"),
         brand: searchParams.get("brand"),
         inStock: searchParams.get("inStock") === "true",
+        maxPrice: maxPriceRaw ? parseFloat(maxPriceRaw) : undefined,
         sort: searchParams.get("sort") || "featured",
         page: Math.max(1, parseInt(searchParams.get("page") || "1", 10)),
-        limit: Math.min(500, Math.max(1, parseInt(searchParams.get("limit") || "50", 10))),
+        limit: Math.min(5000, Math.max(1, parseInt(searchParams.get("limit") || "50", 10))),
       })
     );
   }

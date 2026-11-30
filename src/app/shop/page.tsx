@@ -17,7 +17,9 @@ function ShopContent() {
   const [sortBy, setSortBy] = useState<string>("featured");
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
   const [maxPrice, setMaxPrice] = useState<number>(25000);
-  const [visibleCount, setVisibleCount] = useState<number>(24);
+  const [page, setPage] = useState<number>(1);
+  const [totalProducts, setTotalProducts] = useState<number>(0);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -33,18 +35,25 @@ function ShopContent() {
 
   useEffect(() => {
     let isCancelled = false;
-    async function loadProducts() {
+    async function loadFirstPage() {
       setLoading(true);
+      setPage(1);
       try {
-        const data = await getProducts({
-          category: selectedCategory,
-          brand: selectedBrand,
-          query: searchQuery,
-          inStock: inStockOnly,
-          sort: sortBy,
-        });
+        const sp = new URLSearchParams();
+        if (selectedCategory && selectedCategory !== "all") sp.set("category", selectedCategory);
+        if (selectedBrand && selectedBrand !== "all") sp.set("brand", selectedBrand);
+        if (searchQuery.trim()) sp.set("q", searchQuery.trim());
+        if (inStockOnly) sp.set("inStock", "true");
+        if (maxPrice < 25000) sp.set("maxPrice", String(maxPrice));
+        sp.set("sort", sortBy);
+        sp.set("page", "1");
+        sp.set("limit", "24");
+
+        const res = await fetch(`/api/products?${sp.toString()}`);
+        const data = await res.json();
         if (!isCancelled) {
-          setProducts(data);
+          setProducts(Array.isArray(data.products) ? data.products : []);
+          setTotalProducts(typeof data.total === "number" ? data.total : (data.products?.length || 0));
         }
       } catch (error) {
         console.error("Failed to load products:", error);
@@ -53,23 +62,42 @@ function ShopContent() {
       }
     }
 
-    loadProducts();
+    loadFirstPage();
     return () => {
       isCancelled = true;
     };
-  }, [selectedCategory, selectedBrand, searchQuery, inStockOnly, sortBy]);
-
-  const filteredProducts = products.filter((p) => {
-    const price = p.variants?.[0]?.price || 0;
-    return price <= maxPrice;
-  });
-
-  const paginatedProducts = filteredProducts.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredProducts.length;
-
-  useEffect(() => {
-    setVisibleCount(24);
   }, [selectedCategory, selectedBrand, searchQuery, inStockOnly, sortBy, maxPrice]);
+
+  const handleLoadMore = async () => {
+    const nextPage = page + 1;
+    setLoadingMore(true);
+    try {
+      const sp = new URLSearchParams();
+      if (selectedCategory && selectedCategory !== "all") sp.set("category", selectedCategory);
+      if (selectedBrand && selectedBrand !== "all") sp.set("brand", selectedBrand);
+      if (searchQuery.trim()) sp.set("q", searchQuery.trim());
+      if (inStockOnly) sp.set("inStock", "true");
+      if (maxPrice < 25000) sp.set("maxPrice", String(maxPrice));
+      sp.set("sort", sortBy);
+      sp.set("page", String(nextPage));
+      sp.set("limit", "24");
+
+      const res = await fetch(`/api/products?${sp.toString()}`);
+      const data = await res.json();
+      if (Array.isArray(data.products)) {
+        setProducts((prev) => [...prev, ...data.products]);
+        setPage(nextPage);
+      }
+    } catch (error) {
+      console.error("Failed to load more products:", error);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  const filteredProducts = products;
+  const paginatedProducts = products;
+  const hasMore = products.length < totalProducts;
 
   const resetFilters = () => {
     setSelectedCategory("all");
@@ -78,7 +106,7 @@ function ShopContent() {
     setSearchQuery("");
     setMaxPrice(25000);
     setSortBy("featured");
-    setVisibleCount(24);
+    setPage(1);
   };
 
   return (
@@ -214,7 +242,7 @@ function ShopContent() {
                           : "bg-slate-200 text-slate-600"
                       }`}
                     >
-                      {products.length}
+                      {totalProducts.toLocaleString("en-IN")}
                     </span>
                   </button>
 
@@ -353,7 +381,8 @@ function ShopContent() {
 
               <div className="flex items-center gap-3">
                 <span className="text-slate-500">
-                  Showing <strong className="text-slate-900">{filteredProducts.length}</strong> components
+                  Showing <strong className="text-slate-900">{products.length}</strong> of{" "}
+                  <strong className="text-slate-900">{totalProducts.toLocaleString("en-IN")}</strong> components
                 </span>
                 {(selectedCategory !== "all" || searchQuery || selectedBrand !== "all" || inStockOnly) && (
                   <button
@@ -404,10 +433,16 @@ function ShopContent() {
                 {hasMore && (
                   <div className="pt-4 flex flex-col items-center gap-2">
                     <button
-                      onClick={() => setVisibleCount((prev) => prev + 24)}
-                      className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-[#ff6a00] text-white hover:text-black font-extrabold text-xs transition-colors shadow-sm cursor-pointer"
+                      onClick={handleLoadMore}
+                      disabled={loadingMore}
+                      className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-[#ff6a00] text-white hover:text-black font-extrabold text-xs transition-colors shadow-sm cursor-pointer disabled:opacity-60 flex items-center gap-2"
                     >
-                      Load More Components ({filteredProducts.length - visibleCount} remaining)
+                      {loadingMore && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      <span>
+                        {loadingMore
+                          ? "Loading..."
+                          : `Load More Components (${(totalProducts - products.length).toLocaleString("en-IN")} remaining)`}
+                      </span>
                     </button>
                   </div>
                 )}

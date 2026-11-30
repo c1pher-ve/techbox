@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
 import { getCatalogProductBySlug } from "@/lib/data/serverCatalog";
 
 export async function GET(
@@ -19,6 +18,8 @@ export async function GET(
         related: staticMatch.related,
       });
     }
+
+    const { prisma } = await import("@/lib/prisma");
 
     const product = await prisma.product.findFirst({
       where: {

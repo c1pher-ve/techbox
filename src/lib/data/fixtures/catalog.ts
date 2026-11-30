@@ -1,4 +1,4 @@
-﻿import { Product, ProjectKit, Category, Brand } from "../types";
+import { Product, ProjectKit, Category, Brand } from "../types";
 
 /**
  * Development Catalog Fixtures
